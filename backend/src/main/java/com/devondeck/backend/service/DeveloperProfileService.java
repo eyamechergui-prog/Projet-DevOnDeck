@@ -30,6 +30,7 @@ public class DeveloperProfileService {
         this.userRepository = userRepository;
     }
 
+    @Transactional(readOnly = true)
     public DeveloperProfileResponse getProfile(Jwt jwt) {
         User user = getAuthenticatedUser(jwt);
         return profileRepository.findByUserId(user.getId())
