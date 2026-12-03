@@ -63,3 +63,28 @@ export async function register(userData) {
 
   return data;
 }
+
+async function submitMultipartRegister(endpoint, formData) {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: "POST",
+    body: formData,
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(
+      data.message || data.error || "Impossible de créer le compte."
+    );
+  }
+
+  return data;
+}
+
+export function registerOrganization(formData) {
+  return submitMultipartRegister("/register/organization", formData);
+}
+
+export function registerDeveloper(formData) {
+  return submitMultipartRegister("/register/developer", formData);
+}

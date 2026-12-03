@@ -1,85 +1,90 @@
-
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import styles from "./Register.module.css";
-import { register } from "../services/authService";
+import DeveloperRegisterForm from "../components/register/DeveloperRegisterForm";
+import OrganizationRegisterForm from "../components/register/OrganizationRegisterForm";
+import { registerDeveloper, registerOrganization } from "../services/authService";
+
+const PROFILE_META = {
+  ORGANISATION: {
+    badge: "Espace Recruteur & Entreprise",
+    title: "Créer un compte Organisation",
+    subtitle: "Publiez vos offres tech et trouvez les meilleurs profils.",
+    benefitsTitle: "Pourquoi recruter sur DevOnDeck ?",
+    benefits: [
+      "Publiez vos offres d'emploi et précisez les stacks recherchées.",
+      "Consultez des profils de développeurs qualifiés et vérifiés.",
+      "Recevez et gérez les candidatures depuis un tableau de bord dédié.",
+      "Mettez en avant votre culture technique et vos projets.",
+    ],
+    switchPrompt: "Vous êtes développeur à la recherche d'opportunités ?",
+    switchLabel: "Passer à l'inscription Développeur",
+    otherType: "DEVELOPPEUR",
+  },
+  DEVELOPPEUR: {
+    badge: "Espace Développeur",
+    title: "Créer un compte Développeur",
+    subtitle: "Valorisez vos compétences et postulez aux meilleures offres tech.",
+    benefitsTitle: "Pourquoi rejoindre DevOnDeck ?",
+    benefits: [
+      "Mettez en valeur vos compétences, frameworks et projets GitHub.",
+      "Importez votre CV et indiquez votre disponibilité en un clic.",
+      "Découvrez des offres tech adaptées à votre niveau d'expérience.",
+      "Postulez directement auprès d'organisations qui recrutent.",
+    ],
+    switchPrompt: "Vous recrutez pour une entreprise ou une organisation ?",
+    switchLabel: "Passer à l'inscription Organisation",
+    otherType: "ORGANISATION",
+  },
+};
 
 function Register() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [form, setForm] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    role: "DEVELOPPEUR",
-  });
+  const initialParam = (searchParams.get("type") || searchParams.get("role") || "").toUpperCase();
+  const initialType =
+    initialParam === "ORGANISATION" || initialParam === "ORGANIZATION"
+      ? "ORGANISATION"
+      : "DEVELOPPEUR";
 
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [accountType, setAccountType] = useState(initialType);
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const [success, setSuccess] = useState("");
 
-  function handleChange(e) {
-    const { name, value } = e.target;
+  const meta = PROFILE_META[accountType];
 
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setError("");
+  function handleSwitchType(nextType) {
+    if (loading || nextType === accountType) {
+      return;
+    }
+    setAccountType(nextType);
     setSuccess("");
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-
-    if (
-      !form.firstName.trim() ||
-      !form.lastName.trim() ||
-      !form.email.trim() ||
-      !form.password ||
-      !form.confirmPassword
-    ) {
-      setError("Veuillez remplir tous les champs.");
-      return;
-    }
-
-    if (!/\S+@\S+\.\S+/.test(form.email)) {
-      setError("Adresse email invalide.");
-      return;
-    }
-
-    if (form.password.length < 8) {
-      setError("Le mot de passe doit contenir au moins 8 caractères.");
-      return;
-    }
-
-    if (form.password !== form.confirmPassword) {
-      setError("Les mots de passe ne correspondent pas.");
-      return;
-    }
-
+  async function handleOrganizationSubmit(formData) {
     setLoading(true);
-
+    setSuccess("");
     try {
-      await register({
-        firstName: form.firstName.trim(),
-        lastName: form.lastName.trim(),
-        email: form.email.trim(),
-        password: form.password,
-        role: form.role,
-      });
-
-      setSuccess("Inscription réussie ! Redirection vers la connexion...");
-
+      const response = await registerOrganization(formData);
+      setSuccess(response.message || "Compte organisation créé ! Redirection vers la connexion...");
       setTimeout(() => {
         navigate("/login");
       }, 1500);
-    } catch (err) {
-      setError(err.message || "Une erreur est survenue.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleDeveloperSubmit(formData) {
+    setLoading(true);
+    setSuccess("");
+    try {
+      const response = await registerDeveloper(formData);
+      setSuccess(response.message || "Compte développeur créé ! Redirection vers la connexion...");
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
     } finally {
       setLoading(false);
     }
@@ -87,129 +92,92 @@ function Register() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.card}>
-        <h1 className={styles.logo}>DevOnDeck</h1>
-
-        <p className={styles.slogan}>
-          Le recrutement tech, pensé autrement.
-        </p>
-
-        <h2 className={styles.title}>Créer un compte</h2>
-
-        <p className={styles.subtitle}>
-          Rejoignez la plateforme DevOnDeck.
-        </p>
-
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.row}>
-            <div className={styles.formGroup}>
-              <label htmlFor="firstName">Prénom</label>
-              <input
-                id="firstName"
-                name="firstName"
-                value={form.firstName}
-                onChange={handleChange}
-                placeholder="Votre prénom"
-                disabled={loading}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label htmlFor="lastName">Nom</label>
-              <input
-                id="lastName"
-                name="lastName"
-                value={form.lastName}
-                onChange={handleChange}
-                placeholder="Votre nom"
-                disabled={loading}
-              />
-            </div>
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="email">Adresse email</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="exemple@email.com"
-              disabled={loading}
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="role">Type de compte</label>
-            <select
-              id="role"
-              name="role"
-              value={form.role}
-              onChange={handleChange}
-              disabled={loading}
-            >
-              <option value="DEVELOPPEUR">Développeur</option>
-              <option value="ORGANISATION">Organisation</option>
-            </select>
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="password">Mot de passe</label>
-            <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              placeholder="Minimum 8 caractères"
-              disabled={loading}
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="confirmPassword">
-              Confirmer le mot de passe
-            </label>
-            <input
-              id="confirmPassword"
-              type={showPassword ? "text" : "password"}
-              name="confirmPassword"
-              value={form.confirmPassword}
-              onChange={handleChange}
-              placeholder="Confirmez votre mot de passe"
-              disabled={loading}
-            />
-          </div>
-
-          <label className={styles.showPassword}>
-            <input
-              type="checkbox"
-              checked={showPassword}
-              onChange={() => setShowPassword(!showPassword)}
-              disabled={loading}
-            />
-            Afficher les mots de passe
-          </label>
-
-          {error && <p className={styles.error}>{error}</p>}
-
-          {success && <p className={styles.success}>{success}</p>}
-
+      <div className={styles.pageWrapper}>
+        <div className={styles.switcherBar} role="tablist" aria-label="Type de profil">
           <button
-            type="submit"
-            className={styles.button}
+            type="button"
+            role="tab"
+            aria-selected={accountType === "DEVELOPPEUR"}
+            className={`${styles.switcherTab} ${
+              accountType === "DEVELOPPEUR" ? styles.switcherTabActive : ""
+            }`}
+            onClick={() => handleSwitchType("DEVELOPPEUR")}
             disabled={loading}
           >
-            {loading ? "Inscription en cours..." : "Créer mon compte"}
+            <span className={styles.switcherTitle}>Développeur</span>
+            <span className={styles.switcherSub}>Un emploi / Opportunités tech</span>
           </button>
-        </form>
 
-        <p className={styles.footer}>
-          Vous avez déjà un compte ?
-          {" "}
-          <Link to="/login">Se connecter</Link>
-        </p>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={accountType === "ORGANISATION"}
+            className={`${styles.switcherTab} ${
+              accountType === "ORGANISATION" ? styles.switcherTabActive : ""
+            }`}
+            onClick={() => handleSwitchType("ORGANISATION")}
+            disabled={loading}
+          >
+            <span className={styles.switcherTitle}>Organisation</span>
+            <span className={styles.switcherSub}>À publier des annonces / Recruter</span>
+          </button>
+        </div>
+
+        <div className={styles.layout}>
+          <aside className={styles.sidebar}>
+            <div className={styles.brandBlock}>
+              <h1 className={styles.logo}>DevOnDeck</h1>
+              <p className={styles.slogan}>Le recrutement tech, pensé autrement.</p>
+            </div>
+
+            <div className={styles.benefitsBox}>
+              <span className={styles.profileBadge}>{meta.badge}</span>
+              <h2 className={styles.benefitsHeading}>{meta.benefitsTitle}</h2>
+              <ul className={styles.benefitsList}>
+                {meta.benefits.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.switchProfileBox}>
+              <p>{meta.switchPrompt}</p>
+              <button
+                type="button"
+                className={styles.switchLinkButton}
+                onClick={() => handleSwitchType(meta.otherType)}
+                disabled={loading}
+              >
+                {meta.switchLabel}
+              </button>
+            </div>
+
+            <p className={styles.footer}>
+              Vous avez déjà un compte ? <Link to="/login">Se connecter</Link>
+            </p>
+          </aside>
+
+          <main className={styles.card}>
+            <h2 className={styles.title}>{meta.title}</h2>
+            <p className={styles.subtitle}>{meta.subtitle}</p>
+
+            {success ? (
+              <div className={styles.success}>{success}</div>
+            ) : accountType === "ORGANISATION" ? (
+              <OrganizationRegisterForm
+                key="org-form"
+                onSubmit={handleOrganizationSubmit}
+                loading={loading}
+              />
+            ) : (
+              <DeveloperRegisterForm
+                key="dev-form"
+                onSubmit={handleDeveloperSubmit}
+                loading={loading}
+              />
+            )}
+          </main>
+        </div>
       </div>
     </div>
   );
