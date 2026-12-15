@@ -12,50 +12,53 @@ import OffresDeveloppeur from "./pages/OffresDeveloppeur";
 import Organization from "./pages/Organization";
 import DeveloperProfilePage from "./profile/DeveloperProfilePage";
 import { useAuth } from "./context/AuthContext";
+import AppLayout from "./components/layout/AppLayout";
 
 function AppRoutes() {
   const { user } = useAuth();
 
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<Navigate to="/login" replace />} />
 
-      <Route
-        path="/login"
-        element={
-          user ? (
-            <Navigate
-              to={
-                user.role === "DEVELOPPEUR"
-                  ? "/developer"
-                  : "/organization"
-              }
-              replace
-            />
-          ) : (
-            <Login />
-          )
-        }
-      />
+        <Route
+          path="/login"
+          element={
+            user ? (
+              <Navigate
+                to={
+                  user.role === "DEVELOPPEUR"
+                    ? "/developer"
+                    : "/organization"
+                }
+                replace
+              />
+            ) : (
+              <Login />
+            )
+          }
+        />
 
-      <Route path="/register" element={<Register />} />
+        <Route path="/register" element={<Register />} />
 
-      <Route element={<ProtectedRoute allowedRole="DEVELOPPEUR" />}>
-        <Route path="/developer" element={<Developer />} />
-        <Route path="/developer/offres" element={<OffresDeveloppeur />} />
-        <Route path="/profile" element={<DeveloperProfilePage />} />
-        <Route path="/profile/frameworks" element={<FrameworksSkills />} />
+        <Route element={<ProtectedRoute allowedRole="DEVELOPPEUR" />}>
+          <Route path="/developer" element={<Developer />} />
+          <Route path="/developer/offres" element={<OffresDeveloppeur />} />
+          <Route path="/profile" element={<DeveloperProfilePage />} />
+          <Route path="/profile/frameworks" element={<FrameworksSkills />} />
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRole="ORGANISATION" />}>
+          <Route path="/organization" element={<Organization />} />
+          <Route path="/organization/offres" element={<MesOffres />} />
+          <Route path="/organization/offres/ajouter" element={<AjouterOffre />} />
+        </Route>
+
+        <Route path="/register" element={<Register />} />
+
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Route>
-
-      <Route element={<ProtectedRoute allowedRole="ORGANISATION" />}>
-        <Route path="/organization" element={<Organization />} />
-        <Route path="/organization/offres" element={<MesOffres />} />
-        <Route path="/organization/offres/ajouter" element={<AjouterOffre />} />
-      </Route>
-
-      <Route path="/register" element={<Register />} />
-
-      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
 }
