@@ -1,19 +1,102 @@
-
 .container {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 30px 16px;
+  align-items: flex-start;
+  padding: 32px 16px 48px;
   background: #f4f7f5;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pageWrapper {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.switcherBar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid #dbe7df;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.switcherTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.switcherTab:hover:not(:disabled) {
+  background: #f4f8f5;
+}
+
+.switcherTabActive {
+  background: #edf7f1;
+  border-color: #087f50;
+}
+
+.switcherTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0e2f22;
+}
+
+.switcherTabActive .switcherTitle {
+  color: #087f50;
+}
+
+.switcherSub {
+  font-size: 13px;
+  color: #5f7368;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px 26px;
+  border: 1px solid #dbe7df;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: sticky;
+  top: 24px;
+}
+
+.brandBlock {
+  border-bottom: 1px solid #e7efe9;
+  padding-bottom: 18px;
 }
 
 .card {
   width: 100%;
-  max-width: 520px;
   padding: 35px;
   background: white;
   border-radius: 16px;
+  border: 1px solid #dbe7df;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
 }
 
@@ -22,45 +105,129 @@
   color: #087f50;
   font-size: 32px;
   font-weight: 800;
-  margin-bottom: 5px;
+  margin: 0 0 5px;
 }
 
 .slogan {
   text-align: center;
   color: #777;
   font-size: 13px;
-  margin-bottom: 30px;
+  margin: 0;
+}
+
+.profileBadge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #edf7f1;
+  color: #087f50;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.benefitsBox {
+  display: flex;
+  flex-direction: column;
+}
+
+.benefitsHeading {
+  font-size: 17px;
+  font-weight: 700;
+  color: #143627;
+  margin: 0 0 12px;
+}
+
+.benefitsList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #42594d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.switchProfileBox {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f7faf8;
+  border: 1px dashed #c8dbd0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.switchProfileBox p {
+  margin: 0;
+  font-size: 13px;
+  color: #4f6559;
+}
+
+.switchLinkButton {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #087f50;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.switchLinkButton:hover:not(:disabled) {
+  color: #06663f;
 }
 
 .title {
-  text-align: center;
+  text-align: left;
   color: #222;
   font-size: 25px;
-  margin-bottom: 8px;
+  margin: 0 0 6px;
 }
 
 .subtitle {
-  text-align: center;
-  color: #777;
-  margin-bottom: 25px;
+  text-align: left;
+  color: #66776d;
+  font-size: 14px;
+  margin: 0 0 24px;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 20px;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ebf2ed;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #087f50;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .formGroup label {
@@ -69,21 +236,103 @@
   font-weight: 600;
 }
 
+.required {
+  color: #d93025;
+}
+
 .formGroup input,
-.formGroup select {
+.formGroup select,
+.formGroup textarea {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
+  padding: 11px 12px;
+  border: 1px solid #d5e0d9;
   border-radius: 8px;
   outline: none;
   font-size: 14px;
+  font-family: inherit;
   background: white;
+  color: #1f2e26;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 92px;
 }
 
 .formGroup input:focus,
-.formGroup select:focus {
+.formGroup select:focus,
+.formGroup textarea:focus {
   border-color: #087f50;
-  box-shadow: 0 0 0 2px rgba(8, 127, 80, 0.1);
+  box-shadow: 0 0 0 2px rgba(8, 127, 80, 0.12);
+}
+
+.fileHint {
+  font-size: 12px;
+  color: #087f50;
+  font-weight: 600;
+}
+
+.fieldError {
+  color: #d93025;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.skillInputRow {
+  display: flex;
+  gap: 8px;
+}
+
+.addTagButton {
+  padding: 0 16px;
+  border: 1px solid #087f50;
+  border-radius: 8px;
+  background: #edf7f1;
+  color: #087f50;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.addTagButton:hover:not(:disabled) {
+  background: #087f50;
+  color: #ffffff;
+}
+
+.addTagButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tagsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #edf7f1;
+  border: 1px solid #b9dec8;
+  color: #0e4a31;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tagRemove {
+  border: none;
+  background: none;
+  color: #0e4a31;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
 }
 
 .showPassword {
@@ -92,6 +341,28 @@
   gap: 8px;
   color: #555;
   font-size: 13px;
+  cursor: pointer;
+}
+
+.termsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #36493f;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  margin-top: 2px;
+  accent-color: #087f50;
 }
 
 .button {
@@ -107,7 +378,7 @@
   transition: background 0.2s;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
   background: #06663f;
 }
 
@@ -117,18 +388,30 @@
 }
 
 .error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff2f0;
+  border: 1px solid #f5c2c0;
   color: #d93025;
   font-size: 13px;
 }
 
 .success {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #edf7f1;
+  border: 1px solid #b9dec8;
   color: #087f50;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .footer {
   text-align: center;
-  margin-top: 22px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #e7efe9;
   color: #666;
   font-size: 14px;
 }
@@ -139,12 +422,38 @@
   text-decoration: none;
 }
 
-@media (max-width: 480px) {
+.footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .switcherBar {
+    grid-template-columns: 1fr;
+  }
+
   .card {
     padding: 24px 18px;
   }
 
   .row {
     grid-template-columns: 1fr;
+  }
+
+  .skillInputRow {
+    flex-direction: column;
+  }
+
+  .addTagButton {
+    padding: 10px;
   }
 }
