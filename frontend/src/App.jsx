@@ -11,6 +11,7 @@ import Developer from "./pages/Developer";
 import OffresDeveloppeur from "./pages/OffresDeveloppeur";
 import Organization from "./pages/Organization";
 import DeveloperDirectoryPage from "./pages/DeveloperDirectoryPage";
+import DeveloperSearchPage from "./pages/DeveloperSearchPage";
 import DeveloperProfilePage from "./profile/DeveloperProfilePage";
 import { useAuth } from "./context/AuthContext";
 import AppLayout from "./components/layout/AppLayout";
@@ -55,6 +56,7 @@ function AppRoutes() {
           <Route path="/organization/offres" element={<MesOffres />} />
           <Route path="/organization/offres/ajouter" element={<AjouterOffre />} />
           <Route path="/organization/developpeurs" element={<DeveloperDirectoryPage />} />
+          <Route path="/organization/recherche" element={<DeveloperSearchPage />} />
         </Route>
 
         <Route path="/register" element={<Register />} />

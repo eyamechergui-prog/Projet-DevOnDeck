@@ -28,6 +28,9 @@ function Organization() {
           <Link to="/organization/developpeurs" className={styles.featureLink}>
             Développeurs disponibles
           </Link>
+          <Link to="/organization/recherche" className={styles.featureLink}>
+            Rechercher par compétences
+          </Link>
         </div>
         <button className={styles.logoutButton} onClick={logout}>
           Se déconnecter
