@@ -21,7 +21,14 @@ function Organization() {
         <p className={styles.info}>
           Rôle : {user.role}
         </p>
-        <Link to="/organization/offres">Mes offres</Link>
+        <div className={styles.featureActions}>
+          <Link to="/organization/offres" className={styles.featureLink}>
+            Mes offres
+          </Link>
+          <Link to="/organization/developpeurs" className={styles.featureLink}>
+            Développeurs disponibles
+          </Link>
+        </div>
         <button className={styles.logoutButton} onClick={logout}>
           Se déconnecter
         </button>

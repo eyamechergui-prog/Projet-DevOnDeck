@@ -10,6 +10,7 @@ import Developer from "./pages/Developer";
 // US-12 : offres vues par le développeur
 import OffresDeveloppeur from "./pages/OffresDeveloppeur";
 import Organization from "./pages/Organization";
+import DeveloperDirectoryPage from "./pages/DeveloperDirectoryPage";
 import DeveloperProfilePage from "./profile/DeveloperProfilePage";
 import { useAuth } from "./context/AuthContext";
 import AppLayout from "./components/layout/AppLayout";
@@ -53,6 +54,7 @@ function AppRoutes() {
           <Route path="/organization" element={<Organization />} />
           <Route path="/organization/offres" element={<MesOffres />} />
           <Route path="/organization/offres/ajouter" element={<AjouterOffre />} />
+          <Route path="/organization/developpeurs" element={<DeveloperDirectoryPage />} />
         </Route>
 
         <Route path="/register" element={<Register />} />
