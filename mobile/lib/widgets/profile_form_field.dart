@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../config/profile_colors.dart';
+
+class ProfileFormField extends StatefulWidget {
+  const ProfileFormField({
+    required this.label,
+    required this.controller,
+    required this.onChanged,
+    this.error,
+    this.maxLength,
+    this.multiline = false,
+    super.key,
+  });
+
+  final String label;
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final String? error;
+  final int? maxLength;
+  final bool multiline;
+
+  @override
+  State<ProfileFormField> createState() => _ProfileFormFieldState();
+}
+
+class _ProfileFormFieldState extends State<ProfileFormField> {
+  late final FocusNode _focusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode = FocusNode()..addListener(_onFocusChange);
+  }
+
+  @override
+  void dispose() {
+    _focusNode
+      ..removeListener(_onFocusChange)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _onFocusChange() => setState(() {});
+
+  @override
+  Widget build(BuildContext context) {
+    final hasError = widget.error != null && widget.error!.isNotEmpty;
+    final isFocused = _focusNode.hasFocus;
+    final borderColor = hasError
+        ? ProfileColors.error
+        : isFocused
+        ? ProfileColors.green
+        : ProfileColors.inputBorder;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          widget.label,
+          style: const TextStyle(
+            color: ProfileColors.inputLabel,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 10),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          decoration: BoxDecoration(
+            color: isFocused
+                ? ProfileColors.white
+                : ProfileColors.inputBackground,
+            border: Border.all(color: borderColor),
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: isFocused
+                ? [
+                    BoxShadow(
+                      color: ProfileColors.green.withValues(alpha: 0.12),
+                      blurRadius: 0,
+                      spreadRadius: 4,
+                    ),
+                  ]
+                : null,
+          ),
+          child: TextField(
+            controller: widget.controller,
+            focusNode: _focusNode,
+            onChanged: widget.onChanged,
+            maxLength: widget.maxLength,
+            maxLengthEnforcement: MaxLengthEnforcement.enforced,
+            buildCounter: (
+              context, {
+              required currentLength,
+              required isFocused,
+              required maxLength,
+            }) => null,
+            minLines: widget.multiline ? 5 : 1,
+            maxLines: widget.multiline ? 5 : 1,
+            keyboardType: widget.multiline
+                ? TextInputType.multiline
+                : TextInputType.text,
+            textAlignVertical: widget.multiline
+                ? TextAlignVertical.top
+                : TextAlignVertical.center,
+            style: const TextStyle(color: ProfileColors.text),
+            decoration: const InputDecoration(
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(
+                vertical: 14,
+                horizontal: 16,
+              ),
+              isDense: true,
+            ),
+          ),
+        ),
+        if (hasError) ...[
+          const SizedBox(height: 4),
+          Text(
+            widget.error!,
+            style: const TextStyle(color: ProfileColors.error, fontSize: 13),
+          ),
+        ],
+      ],
+    );
+  }
+}
