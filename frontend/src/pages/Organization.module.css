@@ -40,3 +40,28 @@
 .logoutButton:hover {
   background: #116b3b;
 }
+
+.featureActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.featureLink {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 2px solid #16834a;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #16834a;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.featureLink:hover {
+  background: #16834a;
+  color: #ffffff;
+}
