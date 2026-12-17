@@ -1,5 +1,5 @@
-/* ===== MesOffres.module.css : design de la page "Mes offres" ===== */
-/* Le code de la page ne change pas : on style les balises (h2, button, p...) à l'intérieur de .container */
+
+/* ===== Design de la page Mes offres ===== */
 
 .container {
   box-sizing: border-box;
@@ -20,7 +20,8 @@
   text-decoration: none;
 }
 
-/* bouton vert "Ajouter un poste" */
+/* Bouton Ajouter un poste */
+
 .container button {
   padding: 12px 24px;
   border: none;
@@ -38,7 +39,8 @@
   opacity: 0.9;
 }
 
-/* le texte "Aucune offre publiée" : zone en pointillés */
+/* Aucune offre publiée */
+
 .container > p {
   border: 1px dashed #dbe7df;
   border-radius: 12px;
@@ -48,7 +50,8 @@
   color: #6b7c72;
 }
 
-/* message d'erreur (il remplace le style en pointillés) */
+/* Messages d'erreur */
+
 .container .erreur {
   border: none;
   padding: 0;
@@ -57,7 +60,8 @@
   margin-bottom: 14px;
 }
 
-/* carte d'une offre */
+/* Carte d'une offre */
+
 .carteOffre {
   background-color: white;
   border-radius: 22px;
@@ -80,11 +84,72 @@
   margin-bottom: 6px;
 }
 
-/* bouton rouge "Supprimer" (US-11) */
+/* Bouton Supprimer (US-11) */
+
 .carteOffre .supprimer {
   margin: 8px 0 0;
   padding: 8px 18px;
   border-radius: 10px;
   background: #c62828;
   font-size: 13px;
+}
+
+/* ===== MATCHING WEB - SPRINT 2 ===== */
+
+/* Alignement des boutons */
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Bouton Voir les profils compatibles */
+
+.carteOffre .matching {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #1e7e57, #2a9d6a);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+.carteOffre .matching:hover {
+  opacity: 0.85;
+}
+
+/* Bouton désactivé pendant le chargement */
+
+.carteOffre .matching:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alignement du bouton Supprimer */
+
+.actions .supprimer {
+  margin: 0;
+  padding: 10px 18px;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 600px) {
+  .carteOffre {
+    padding: 18px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions button {
+    width: 100%;
+  }
 }
