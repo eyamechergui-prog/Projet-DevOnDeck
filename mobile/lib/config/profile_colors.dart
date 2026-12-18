@@ -9,9 +9,12 @@ class ProfileColors {
   static const Color greenEnd = Color(0xFF2F9D6B);
   static const Color languageSelectedBackground = Color(0xFFEAF4EE);
   static const Color languageBackground = Color(0xFFFBFDFB);
+  static const Color skillBackground = Color(0xFFEDF5F0);
   static const Color cardBorder = Color(0xFFDBE7DF);
+  static const Color skillBorder = Color(0xFFDBE7DF);
   static const Color inputBackground = Color(0xFFFBFDFB);
   static const Color inputBorder = Color(0xFFCBD8D0);
+  static const Color inputHint = Color(0xFF7E9087);
   static const Color inputLabel = Color(0xFF102E22);
   static const Color error = Color(0xFFB42318);
   static const Color white = Color(0xFFFFFFFF);

@@ -10,6 +10,8 @@ class ProfileFormField extends StatefulWidget {
     required this.onChanged,
     this.error,
     this.maxLength,
+    this.hintText,
+    this.onSubmitted,
     this.multiline = false,
     super.key,
   });
@@ -19,6 +21,8 @@ class ProfileFormField extends StatefulWidget {
   final ValueChanged<String> onChanged;
   final String? error;
   final int? maxLength;
+  final String? hintText;
+  final ValueChanged<String>? onSubmitted;
   final bool multiline;
 
   @override
@@ -87,6 +91,7 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
             controller: widget.controller,
             focusNode: _focusNode,
             onChanged: widget.onChanged,
+            onSubmitted: widget.onSubmitted,
             maxLength: widget.maxLength,
             maxLengthEnforcement: MaxLengthEnforcement.enforced,
             buildCounter: (
@@ -104,7 +109,9 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
                 ? TextAlignVertical.top
                 : TextAlignVertical.center,
             style: const TextStyle(color: ProfileColors.text),
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
+              hintText: widget.hintText,
+              hintStyle: const TextStyle(color: ProfileColors.inputHint),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
