@@ -2,14 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'config/profile_colors.dart';
-import 'providers/profile_provider.dart';
-import 'screens/profile_screen.dart';
-import 'services/profile_service.dart';
+import 'providers/auth_provider.dart';
+import 'screens/auth_gate.dart';
+import 'services/auth_service.dart';
+import 'services/session_storage.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ProfileProvider(ProfileService()),
+    MultiProvider(
+      providers: [
+        Provider(create: (_) => AuthService()),
+        // Dès le lancement, on tente de restaurer la session sauvegardée.
+        ChangeNotifierProvider(
+          create: (context) =>
+              AuthProvider(context.read<AuthService>(), SessionStorage())
+                ..restoreSession(),
+        ),
+      ],
       child: const DevOnDeckApp(),
     ),
   );
@@ -31,7 +42,8 @@ class DevOnDeckApp extends StatelessWidget {
         scaffoldBackgroundColor: ProfileColors.pageBackground,
         useMaterial3: true,
       ),
-      home: const ProfileScreen(),
+      // AuthGate affiche la connexion ou l'espace de l'utilisateur.
+      home: const AuthGate(),
     );
   }
 }

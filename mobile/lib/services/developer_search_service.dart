@@ -118,6 +118,11 @@ class DeveloperSearchService {
   }
 
   Object? _decodeJson(http.Response response, String fallbackMessage) {
+    if (response.statusCode == 401) {
+      TokenStorage.handleUnauthorized();
+      throw const SearchApiException(TokenStorage.sessionExpiredMessage);
+    }
+
     Object? decoded;
     try {
       decoded = jsonDecode(response.body);
