@@ -7,6 +7,8 @@ class ProfileColors {
   static const Color muted = Color(0xFF60756A);
   static const Color green = Color(0xFF1F7A53);
   static const Color greenEnd = Color(0xFF2F9D6B);
+  static const Color languageSelectedBackground = Color(0xFFEAF4EE);
+  static const Color languageBackground = Color(0xFFFBFDFB);
   static const Color cardBorder = Color(0xFFDBE7DF);
   static const Color inputBackground = Color(0xFFFBFDFB);
   static const Color inputBorder = Color(0xFFCBD8D0);

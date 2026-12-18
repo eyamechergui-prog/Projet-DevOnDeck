@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../config/languages.dart';
 import '../config/profile_colors.dart';
 import '../models/developer_profile.dart';
 import '../providers/profile_provider.dart';
+import '../services/profile_service.dart';
+import '../utils/language_validators.dart';
 import '../utils/profile_validators.dart';
 import '../widgets/profile_action_buttons.dart';
 import '../widgets/profile_card.dart';
@@ -23,6 +26,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _titleController = TextEditingController();
   final _locationController = TextEditingController();
   final _bioController = TextEditingController();
+  List<String> _selectedLanguages = [];
+  bool _isSavingLanguages = false;
+  String? _languagesMessage;
+  bool _languagesMessageIsSuccess = false;
 
   @override
   void initState() {
@@ -32,6 +39,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       await provider.loadProfile();
       if (mounted && provider.hasLoaded) {
         _syncControllers(provider.profile);
+        setState(() {
+          _selectedLanguages = List.of(provider.profile.languages);
+        });
       }
     });
   }
@@ -66,6 +76,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted && provider.messageIsSuccess == true) {
       _syncControllers(provider.profile);
     }
+  }
+
+  Future<void> _saveLanguages(ProfileProvider provider) async {
+    final validationError = validateMainLanguages(_selectedLanguages);
+    if (validationError != null) {
+      setState(() {
+        _languagesMessage = validationError;
+        _languagesMessageIsSuccess = false;
+      });
+      return;
+    }
+
+    final languagesToSave = List<String>.of(_selectedLanguages);
+    setState(() {
+      _isSavingLanguages = true;
+      _languagesMessage = null;
+    });
+
+    try {
+      await provider.saveLanguages(languagesToSave);
+      if (mounted) {
+        setState(() {
+          _languagesMessage = 'Langages enregistrés avec succès.';
+          _languagesMessageIsSuccess = true;
+        });
+      }
+    } on ProfileApiException catch (error) {
+      if (mounted) {
+        setState(() {
+          _languagesMessage = error.message;
+          _languagesMessageIsSuccess = false;
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isSavingLanguages = false);
+      }
+    }
+  }
+
+  void _toggleLanguage(String language) {
+    setState(() {
+      if (_selectedLanguages.contains(language)) {
+        _selectedLanguages = _selectedLanguages
+            .where((selected) => selected != language)
+            .toList();
+      } else if (_selectedLanguages.length < maxMainLanguages) {
+        _selectedLanguages = [..._selectedLanguages, language];
+      }
+      _languagesMessage = null;
+    });
   }
 
   void _cancel(ProfileProvider provider) {
@@ -255,6 +316,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         const SizedBox(height: 24),
+        _buildLanguagesCard(provider, isWide, cardPadding),
+        const SizedBox(height: 24),
         ProfileActionButtons(
           isWide: isWide,
           canSave: provider.isDirty,
@@ -269,6 +332,128 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
       ],
     );
+  }
+
+  Widget _buildLanguagesCard(
+    ProfileProvider provider,
+    bool isWide,
+    EdgeInsetsGeometry cardPadding,
+  ) {
+    final limitReached = _selectedLanguages.length >= maxMainLanguages;
+
+    return ProfileCard(
+      title: 'Mes $maxMainLanguages langages principaux',
+      padding: cardPadding,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              '${_selectedLanguages.length} / $maxMainLanguages sélectionnés',
+              style: const TextStyle(color: ProfileColors.muted),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final language in availableLanguages)
+                _buildLanguageChip(
+                  language,
+                  isSelected: _selectedLanguages.contains(language),
+                  isDisabled:
+                      limitReached && !_selectedLanguages.contains(language),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          _buildLanguagesSaveButton(provider, isWide),
+          if (_languagesMessage case final message?)
+            ProfileStatusMessage(
+              message: message,
+              isSuccess: _languagesMessageIsSuccess,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLanguagesSaveButton(ProfileProvider provider, bool isWide) {
+    final opacity = _isSavingLanguages ? 0.5 : 1.0;
+
+    return Align(
+      alignment: isWide ? Alignment.centerRight : Alignment.centerLeft,
+      child: SizedBox(
+        width: isWide ? 280 : double.infinity,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _isSavingLanguages ? null : () => _saveLanguages(provider),
+            borderRadius: BorderRadius.circular(14),
+            child: Ink(
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    ProfileColors.green.withValues(alpha: opacity),
+                    ProfileColors.greenEnd.withValues(alpha: opacity),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: _isSavingLanguages
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: ProfileColors.green.withValues(alpha: 0.16),
+                          blurRadius: 18,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+              ),
+              child: Text(
+                _isSavingLanguages
+                    ? 'Enregistrement…'
+                    : 'Enregistrer la sélection',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: ProfileColors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLanguageChip(
+    String language, {
+    required bool isSelected,
+    required bool isDisabled,
+  }) {
+    final button = OutlinedButton(
+      onPressed: isDisabled ? null : () => _toggleLanguage(language),
+      style: OutlinedButton.styleFrom(
+        backgroundColor: isSelected
+            ? ProfileColors.languageSelectedBackground
+            : ProfileColors.languageBackground,
+        foregroundColor: isSelected ? ProfileColors.green : ProfileColors.text,
+        side: BorderSide(
+          color: isSelected ? ProfileColors.green : ProfileColors.inputBorder,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        shape: const StadiumBorder(),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+      child: Text(language),
+    );
+
+    return isDisabled ? Opacity(opacity: 0.55, child: button) : button;
   }
 
   Widget _field(

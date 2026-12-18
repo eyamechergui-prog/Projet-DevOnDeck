@@ -100,6 +100,10 @@ class ProfileProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> saveLanguages(List<String> languages) {
+    return _service.updateLanguages(languages);
+  }
+
   void cancelChanges() {
     if (isSaving) return;
 
