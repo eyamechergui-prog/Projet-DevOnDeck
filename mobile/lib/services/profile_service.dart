@@ -74,6 +74,11 @@ class ProfileService {
     http.Response response, {
     required String fallbackMessage,
   }) {
+    if (response.statusCode == 401) {
+      TokenStorage.handleUnauthorized();
+      throw const ProfileApiException(TokenStorage.sessionExpiredMessage);
+    }
+
     Object? decoded;
     try {
       decoded = jsonDecode(response.body);
