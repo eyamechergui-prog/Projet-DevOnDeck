@@ -50,6 +50,22 @@ class ProfileService {
     );
   }
 
+  Future<void> updateLanguages(List<String> languages) async {
+    final headers = _headers();
+    final response = await _send(
+      () => http.put(
+        Uri.parse('${ApiConfig.baseUrl}$_profilePath'),
+        headers: headers,
+        body: jsonEncode({'languages': languages}),
+      ),
+    );
+
+    _parseProfileResponse(
+      response,
+      fallbackMessage: 'Erreur lors de la mise à jour des langages',
+    );
+  }
+
   Map<String, String> _headers() {
     final token = TokenStorage.readToken();
     if (token.isEmpty) {

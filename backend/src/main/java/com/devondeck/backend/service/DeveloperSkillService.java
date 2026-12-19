@@ -51,6 +51,7 @@ public class DeveloperSkillService {
         User user = getAuthenticatedUser(jwt);
 
         skillRepository.deleteByUserId(user.getId());
+        skillRepository.flush();
 
         List<DeveloperSkill> skills = new ArrayList<>();
         for (String name : trimmedSkills) {
