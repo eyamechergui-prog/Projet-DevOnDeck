@@ -12,13 +12,15 @@ import '../services/developer_search_service.dart';
 import '../services/profile_service.dart';
 import 'developer_directory_screen.dart';
 import 'developer_search_screen.dart';
+import 'mes_offres_screen.dart';
 import 'profile_screen.dart';
 
 /// Espace de l'utilisateur connecté, avec le bouton de déconnexion.
 ///
 /// Il n'ajoute aucun nouvel écran : il affiche ceux qui existent déjà.
 /// - DEVELOPPEUR  : ProfileScreen
-/// - ORGANISATION : DeveloperDirectoryScreen (et DeveloperSearchScreen)
+/// - ORGANISATION : DeveloperDirectoryScreen (et DeveloperSearchScreen),
+///                 plus MesOffresScreen (bouton « mallette » de la barre)
 ///
 /// Les providers sont créés ici : ils sont donc recréés à chaque connexion,
 /// et les données d'un utilisateur ne restent pas visibles pour le suivant.
@@ -34,6 +36,9 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   // Organisation : false = annuaire, true = recherche par compétences.
   bool _showSearch = false;
+
+  // Organisation : true = écran « Mes offres » (publier / consulter / supprimer).
+  bool _showOffres = false;
 
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
@@ -69,6 +74,8 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Widget _buildOrganizationSpace() {
+    if (_showOffres) return const MesOffresScreen();
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
@@ -95,9 +102,14 @@ class _HomeShellState extends State<HomeShell> {
 
     return PopScope(
       // Le bouton retour d'Android revient de la recherche vers l'annuaire.
-      canPop: isDeveloper || !_showSearch,
+      canPop: isDeveloper || (!_showSearch && !_showOffres),
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _showSearch = false);
+        if (!didPop) {
+          setState(() {
+            _showSearch = false;
+            _showOffres = false;
+          });
+        }
       },
       child: Scaffold(
         backgroundColor: ProfileColors.pageBackground,
@@ -114,6 +126,16 @@ class _HomeShellState extends State<HomeShell> {
             style: const TextStyle(color: ProfileColors.muted, fontSize: 14),
           ),
           actions: [
+            if (!isDeveloper)
+              IconButton(
+                onPressed: () => setState(() {
+                  _showOffres = !_showOffres;
+                  _showSearch = false;
+                }),
+                icon: Icon(_showOffres ? Icons.groups : Icons.work_outline),
+                color: ProfileColors.green,
+                tooltip: _showOffres ? 'Développeurs' : 'Mes offres',
+              ),
             IconButton(
               onPressed: _confirmLogout,
               icon: const Icon(Icons.logout),
@@ -127,3 +149,4 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 }
+
