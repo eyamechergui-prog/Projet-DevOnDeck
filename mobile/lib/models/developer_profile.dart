@@ -5,6 +5,7 @@ class DeveloperProfile {
     this.title = '',
     this.location = '',
     this.bio = '',
+    this.languages = const [],
   });
 
   final String firstName;
@@ -12,6 +13,7 @@ class DeveloperProfile {
   final String title;
   final String location;
   final String bio;
+  final List<String> languages;
 
   factory DeveloperProfile.fromJson(Map<String, dynamic> json) {
     return DeveloperProfile(
@@ -20,6 +22,9 @@ class DeveloperProfile {
       title: json['title'] as String? ?? '',
       location: json['location'] as String? ?? '',
       bio: json['bio'] as String? ?? '',
+      languages: json['languages'] is List
+          ? (json['languages'] as List).whereType<String>().toList()
+          : const [],
     );
   }
 
