@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAvailableDevelopers } from "../services/developerDirectoryService";
+import ContactDeveloperModal from "../components/messages/ContactDeveloperModal";
 import styles from "./DeveloperDirectoryPage.module.css";
 
 function DeveloperDirectoryPage() {
   const [developers, setDevelopers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [contactTarget, setContactTarget] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -131,6 +133,13 @@ function DeveloperDirectoryPage() {
                 <div className={styles.cardFooter}>
                   <span className={styles.emailText}>✉️ {dev.email}</span>
                   <div className={styles.externalLinks}>
+                    <button
+                      type="button"
+                      className={styles.contactBtn}
+                      onClick={() => setContactTarget(dev)}
+                    >
+                      Contacter
+                    </button>
                     {dev.githubUrl && (
                       <a
                         href={dev.githubUrl}
@@ -165,6 +174,13 @@ function DeveloperDirectoryPage() {
           </div>
         )}
       </div>
+
+      {contactTarget && (
+        <ContactDeveloperModal
+          developer={contactTarget}
+          onClose={() => setContactTarget(null)}
+        />
+      )}
     </div>
   );
 }

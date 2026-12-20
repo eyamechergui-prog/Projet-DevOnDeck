@@ -10,6 +10,9 @@ import Developer from "./pages/Developer";
 // US-12 : offres vues par le développeur
 import OffresDeveloppeur from "./pages/OffresDeveloppeur";
 import Organization from "./pages/Organization";
+// US-17 : messagerie organisation -> développeur
+import MessagesDeveloppeur from "./pages/MessagesDeveloppeur";
+import MessagesEnvoyes from "./pages/MessagesEnvoyes";
 import DeveloperDirectoryPage from "./pages/DeveloperDirectoryPage";
 import DeveloperSearchPage from "./pages/DeveloperSearchPage";
 import DeveloperProfilePage from "./profile/DeveloperProfilePage";
@@ -47,6 +50,7 @@ function AppRoutes() {
         <Route element={<ProtectedRoute allowedRole="DEVELOPPEUR" />}>
           <Route path="/developer" element={<Developer />} />
           <Route path="/developer/offres" element={<OffresDeveloppeur />} />
+          <Route path="/developer/messages" element={<MessagesDeveloppeur />} />
           <Route path="/profile" element={<DeveloperProfilePage />} />
           <Route path="/profile/frameworks" element={<FrameworksSkills />} />
         </Route>
@@ -55,6 +59,7 @@ function AppRoutes() {
           <Route path="/organization" element={<Organization />} />
           <Route path="/organization/offres" element={<MesOffres />} />
           <Route path="/organization/offres/ajouter" element={<AjouterOffre />} />
+          <Route path="/organization/messages" element={<MessagesEnvoyes />} />
           <Route path="/organization/developpeurs" element={<DeveloperDirectoryPage />} />
           <Route path="/organization/recherche" element={<DeveloperSearchPage />} />
         </Route>

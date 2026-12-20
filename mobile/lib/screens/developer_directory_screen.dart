@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../config/profile_colors.dart';
 import '../providers/developer_directory_provider.dart';
+import '../providers/message_provider.dart';
+import '../widgets/contact_developer_sheet.dart';
 import '../widgets/available_developer_card.dart';
 import '../widgets/profile_status_message.dart';
 
@@ -104,6 +106,12 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                                   padding: const EdgeInsets.only(bottom: 16),
                                   child: AvailableDeveloperCard(
                                     developer: developer,
+                                    onContact: () => showContactDeveloperSheet(
+                                      context,
+                                      provider: context.read<MessageProvider>(),
+                                      developerId: developer.developerId,
+                                      developerName: developer.fullName,
+                                    ),
                                   ),
                                 ),
                               ),

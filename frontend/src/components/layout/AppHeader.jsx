@@ -33,6 +33,7 @@ function AppHeader() {
     ? [
         { to: "/developer", label: "Espace développeur" },
         { to: "/profile", label: "Mon profil" },
+        { to: "/developer/messages", label: "Messages" },
         {
           to: "/profile/frameworks",
           label: "Mes frameworks et bibliothèques",

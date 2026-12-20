@@ -31,6 +31,9 @@ function Organization() {
           <Link to="/organization/recherche" className={styles.featureLink}>
             Rechercher par compétences
           </Link>
+          <Link to="/organization/messages" className={styles.featureLink}>
+            Messages envoyés
+          </Link>
         </div>
         <button className={styles.logoutButton} onClick={logout}>
           Se déconnecter
