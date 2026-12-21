@@ -8,6 +8,7 @@ import {
   getSkillSuggestions,
   searchDevelopers,
 } from "../services/developerSearchService";
+import ContactDeveloperModal from "../components/messages/ContactDeveloperModal";
 import styles from "./DeveloperSearchPage.module.css";
 
 function DeveloperSearchPage() {
@@ -22,6 +23,7 @@ function DeveloperSearchPage() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [contactTarget, setContactTarget] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -380,6 +382,13 @@ function DeveloperSearchPage() {
                   <div className={styles.cardFooter}>
                     <span className={styles.emailText}>✉️ {dev.email}</span>
                     <div className={styles.externalLinks}>
+                      <button
+                        type="button"
+                        className={styles.contactBtn}
+                        onClick={() => setContactTarget(dev)}
+                      >
+                        Contacter
+                      </button>
                       {dev.githubUrl && (
                         <a
                           href={dev.githubUrl}
@@ -415,6 +424,13 @@ function DeveloperSearchPage() {
           </div>
         )}
       </div>
+
+      {contactTarget && (
+        <ContactDeveloperModal
+          developer={contactTarget}
+          onClose={() => setContactTarget(null)}
+        />
+      )}
     </div>
   );
 }

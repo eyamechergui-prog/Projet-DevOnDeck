@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../config/profile_colors.dart';
 import '../providers/developer_search_provider.dart';
+import '../providers/message_provider.dart';
+import '../widgets/contact_developer_sheet.dart';
 import '../widgets/developer_search_result_card.dart';
 import '../widgets/profile_status_message.dart';
 
@@ -129,6 +131,12 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                                 padding: const EdgeInsets.only(bottom: 16),
                                 child: DeveloperSearchResultCard(
                                   developer: developer,
+                                  onContact: () => showContactDeveloperSheet(
+                                    context,
+                                    provider: context.read<MessageProvider>(),
+                                    developerId: developer.developerId,
+                                    developerName: developer.fullName,
+                                  ),
                                 ),
                               ),
                             ),
