@@ -1,7 +1,7 @@
 .container {
   min-height: 100vh;
   padding: 32px 20px 48px;
-  background: #f4f8f5;
+  background: #f3f0e7;
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -23,7 +23,7 @@
 
 .backLink,
 .actionLink {
-  color: #16834a;
+  color: #594936;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
@@ -36,9 +36,9 @@
 
 .filterCard {
   background: #ffffff;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 28px 30px;
-  border: 1px solid #e6efe9;
+  border: 1px solid #e2ded6;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
@@ -46,8 +46,8 @@
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  background: #edf7f1;
-  color: #16834a;
+  background: #f3f0e7;
+  color: #594936;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 10px;
@@ -55,13 +55,13 @@
 
 .title {
   margin: 0 0 6px;
-  color: #14452f;
+  color: #242424;
   font-size: 26px;
 }
 
 .subtitle {
   margin: 0 0 22px;
-  color: #55685e;
+  color: #737373;
   font-size: 14px;
 }
 
@@ -84,24 +84,24 @@
 .fieldGroup label {
   font-size: 13px;
   font-weight: 600;
-  color: #2c4437;
+  color: #594936;
 }
 
 .fieldGroup input,
 .fieldGroup select {
   padding: 10px 12px;
-  border: 1px solid #d5e0d9;
+  border: 1px solid #e2ded6;
   border-radius: 8px;
   font-size: 14px;
   background: #ffffff;
-  color: #1f2e26;
+  color: #242424;
   outline: none;
 }
 
 .fieldGroup input:focus,
 .fieldGroup select:focus {
-  border-color: #16834a;
-  box-shadow: 0 0 0 2px rgba(22, 131, 74, 0.12);
+  border-color: #594936;
+  box-shadow: 0 0 0 2px rgba(89, 73, 54, 0.1);
 }
 
 .skillInputRow {
@@ -115,9 +115,9 @@
 
 .addBtn {
   padding: 0 18px;
-  border: 1px solid #16834a;
+  border: 1px solid #594936;
   border-radius: 8px;
-  background: #16834a;
+  background: #594936;
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -142,7 +142,7 @@
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #16834a;
+  background: #594936;
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -168,7 +168,7 @@
 .suggestionsLabel {
   font-size: 12px;
   font-weight: 600;
-  color: #55685e;
+  color: #737373;
 }
 
 .suggestionsList {
@@ -180,9 +180,9 @@
 .suggestionChip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid #c8dbd0;
-  background: #f7faf8;
-  color: #2c4437;
+  border: 1px solid #ded7ca;
+  background: #faf9f6;
+  color: #594936;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -190,20 +190,20 @@
 }
 
 .suggestionChip:hover {
-  border-color: #16834a;
-  color: #16834a;
+  border-color: #594936;
+  color: #594936;
 }
 
 .suggestionChipActive {
-  background: #edf7f1;
-  border-color: #16834a;
-  color: #16834a;
+  background: #f3f0e7;
+  border-color: #594936;
+  color: #594936;
 }
 
 .filterFooter {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid #ebf2ed;
+  border-top: 1px solid #e2ded6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -214,23 +214,23 @@
 .resultsCount {
   font-size: 14px;
   font-weight: 700;
-  color: #14452f;
+  color: #242424;
 }
 
 .resetBtn {
   padding: 8px 14px;
-  border: 1px solid #d5e0d9;
+  border: 1px solid #e2ded6;
   border-radius: 8px;
   background: #ffffff;
-  color: #42594d;
+  color: #6d665c;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .resetBtn:hover {
-  border-color: #16834a;
-  color: #16834a;
+  border-color: #594936;
+  color: #594936;
 }
 
 .resultsList {
@@ -241,10 +241,10 @@
 
 .resultCard {
   background: #ffffff;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 22px 26px;
-  border: 1px solid #e6efe9;
-  box-shadow: 0 4px 18px rgba(20, 69, 47, 0.05);
+  border: 1px solid #e2ded6;
+  box-shadow: 0 4px 18px rgba(36, 36, 36, 0.04);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -261,13 +261,13 @@
 .cardTop h2 {
   margin: 0;
   font-size: 18px;
-  color: #14452f;
+  color: #242424;
 }
 
 .devTitle {
   margin: 3px 0 0;
   font-size: 13.5px;
-  color: #55685e;
+  color: #737373;
   font-weight: 600;
 }
 
@@ -280,8 +280,8 @@
 .matchBadge {
   padding: 5px 12px;
   border-radius: 999px;
-  background: #edf7f1;
-  border: 1px solid #b9dec8;
+  background: #f3f0e7;
+  border: 1px solid #ded7ca;
   color: #15803d;
   font-size: 12.5px;
   font-weight: 700;
@@ -301,13 +301,13 @@
   flex-wrap: wrap;
   gap: 10px 18px;
   font-size: 13px;
-  color: #4f6559;
+  color: #6d665c;
 }
 
 .bio {
   margin: 0;
   font-size: 13.5px;
-  color: #3b4f44;
+  color: #6d665c;
   line-height: 1.5;
 }
 
@@ -320,7 +320,7 @@
 .matchedSkill {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #16834a;
+  background: #594936;
   color: #ffffff;
   font-size: 12.5px;
   font-weight: 600;
@@ -329,16 +329,16 @@
 .normalSkill {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f4f7f5;
-  border: 1px solid #d5e0d9;
-  color: #42594d;
+  background: #f3f0e7;
+  border: 1px solid #e2ded6;
+  color: #6d665c;
   font-size: 12.5px;
   font-weight: 500;
 }
 
 .cardFooter {
   padding-top: 10px;
-  border-top: 1px solid #ebf2ed;
+  border-top: 1px solid #e2ded6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -348,7 +348,7 @@
 
 .emailText {
   font-size: 12.5px;
-  color: #55685e;
+  color: #737373;
 }
 
 .externalLinks {
@@ -359,7 +359,7 @@
 .externalLinks a {
   font-size: 12.5px;
   font-weight: 700;
-  color: #16834a;
+  color: #594936;
   text-decoration: none;
 }
 
@@ -369,11 +369,11 @@
 
 .stateCard {
   background: #ffffff;
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 28px;
   text-align: center;
-  border: 1px dashed #c8dbd0;
-  color: #55685e;
+  border: 1px dashed #ded7ca;
+  color: #737373;
   font-size: 14px;
 }
 
