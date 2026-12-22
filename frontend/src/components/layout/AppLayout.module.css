@@ -118,19 +118,44 @@
 }
 
 .accountMenuButton {
-  max-width: 220px;
-  min-height: 42px;
-  padding: 9px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
   overflow: hidden;
   border: 1px solid #e0d6c6;
-  border-radius: 14px;
+  border-radius: 50%;
   color: #5c4a36;
-  background: #ffffff;
+  background: #e8dccb;
   font: inherit;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 700;
   cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.accountMenuButton:hover {
+  border-color: #c8baa4;
+  box-shadow: 0 0 0 3px rgba(92, 74, 54, 0.08);
+}
+
+.accountMenuButton .accountAvatarImage {
+  width: 100%;
+  height: 100%;
+}
+
+.accountTriggerInitials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #5c4a36;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .accountEmail {
@@ -144,43 +169,138 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 30;
-  width: min(280px, calc(100vw - 32px));
-  padding: 18px;
+  width: min(310px, calc(100vw - 32px));
+  padding: 8px;
   border: 1px solid #e0d6c6;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 12px 35px rgba(92, 74, 54, 0.10);
+  box-shadow: 0 12px 35px rgba(92, 74, 54, 0.14);
 }
 
-.accountDetail,
-.accountRole {
-  margin: 0 0 8px;
+.accountHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 12px;
+  min-width: 0;
+}
+
+.accountAvatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid #e0d6c6;
+  border-radius: 50%;
+  background: #e8dccb;
+  color: #5c4a36;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.accountAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.accountIdentity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.accountName {
+  overflow: hidden;
   color: #1a1816;
-  overflow-wrap: anywhere;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.accountRole {
-  margin-bottom: 14px;
+.accountSubtitle {
+  overflow: hidden;
+  color: #6b6259;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountDivider {
+  height: 1px;
+  margin: 6px 4px;
+  background: #efe7da;
+}
+
+.accountSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.accountMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #1a1816;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.accountMenuItem:hover {
+  background: #f5f0e8;
+  color: #3d2f22;
+}
+
+.accountMenuItemActive {
+  background: #f5f0e8;
+  color: #5c4a36;
+  font-weight: 700;
+}
+
+.accountMenuIcon {
+  flex: none;
+  width: 17px;
+  height: 17px;
   color: #6b6259;
 }
 
-.accountDropdown .navLink {
-  justify-content: flex-start;
-  width: 100%;
-  margin-bottom: 8px;
+.accountMenuItem:hover .accountMenuIcon,
+.accountMenuItemActive .accountMenuIcon {
+  color: #5c4a36;
 }
 
-.logoutButton {
-  width: 100%;
-  min-height: 42px;
-  padding: 10px 12px;
-  border: 1px solid #d8c7ae;
-  border-radius: 14px;
-  color: #3d2f22;
-  background: #e8dccb;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+.accountLogoutItem {
+  color: #1a1816;
+}
+
+.accountLogoutItem:hover {
+  background: #fdf5f3;
+  color: #b44134;
+}
+
+.accountLogoutItem:hover .accountMenuIcon {
+  color: #b44134;
 }
 
 .mobileMenuButton {
@@ -191,7 +311,7 @@
 .navLink:focus-visible,
 .actionLink:focus-visible,
 .accountMenuButton:focus-visible,
-.logoutButton:focus-visible,
+.accountMenuItem:focus-visible,
 .mobileMenuButton:focus-visible,
 .footer a:focus-visible {
   outline: 2px solid #5c4a36;
@@ -329,10 +449,6 @@
     justify-content: center;
   }
 
-  .accountMenuButton {
-    max-width: 120px;
-  }
-
   .footerColumns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
@@ -363,8 +479,9 @@
   }
 
   .accountMenuButton {
-    max-width: 92px;
-    padding: 8px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
 
   .footer {

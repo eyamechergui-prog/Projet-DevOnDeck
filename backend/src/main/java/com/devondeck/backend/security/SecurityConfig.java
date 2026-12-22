@@ -4,6 +4,7 @@ import com.devondeck.backend.service.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -116,6 +117,8 @@ public class SecurityConfig {
                                 "/api/auth/register/**",
                                 "/api/auth/register"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/uploads/**")
+                        .permitAll()
                         .requestMatchers("/api/developpeur/**")
                         .hasRole("DEVELOPPEUR")
                         .requestMatchers("/api/organisation/**")

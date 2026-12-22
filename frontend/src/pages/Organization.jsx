@@ -22,6 +22,9 @@ function Organization() {
           Rôle : {user.role}
         </p>
         <div className={styles.featureActions}>
+          <Link to="/organization/profil" className={styles.featureLink}>
+            Mon profil
+          </Link>
           <Link to="/organization/offres" className={styles.featureLink}>
             Mes offres
           </Link>
