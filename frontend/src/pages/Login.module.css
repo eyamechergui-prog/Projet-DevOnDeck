@@ -3,7 +3,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f3f7f4;
+  background: #f5f0e8;
   padding: 24px;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -14,8 +14,8 @@
   background-color: #ffffff;
   border-radius: 22px;
   padding: 48px 48px 42px;
-  box-shadow: 0 12px 35px rgba(19, 74, 51, 0.12);
-  border: 1px solid #dbe7df;
+  box-shadow: 0 12px 35px rgba(92, 74, 54, 0.12);
+  border: 1px solid #e0d6c6;
 }
 
 .logo {
@@ -23,7 +23,7 @@
   text-align: center;
   font-size: 3rem;
   font-weight: 800;
-  color: #1f7a53;
+  color: #5c4a36;
   letter-spacing: -1px;
 }
 
@@ -31,7 +31,7 @@
   margin: 10px 0 34px;
   text-align: center;
   font-size: 1rem;
-  color: #4f6f61;
+  color: #6b6259;
   font-weight: 500;
 }
 
@@ -40,14 +40,14 @@
   text-align: center;
   font-size: 2.4rem;
   font-weight: 700;
-  color: #0e2f22;
+  color: #1a1816;
 }
 
 .subtitle {
   margin: 18px 0 36px;
   text-align: center;
   font-size: 1.1rem;
-  color: #60756a;
+  color: #6b6259;
   line-height: 1.6;
 }
 
@@ -66,28 +66,28 @@
   margin-bottom: 10px;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #102e22;
+  color: #1a1816;
 }
 
 .formGroup input {
   width: 100%;
   padding: 18px 18px;
-  border: 1px solid #cbd8d0;
+  border: 1px solid #e0d6c6;
   border-radius: 14px;
   font-size: 1rem;
-  color: #17392b;
-  background-color: #fbfdfb;
+  color: #1a1816;
+  background-color: #faf7f2;
   outline: none;
   transition: all 0.25s ease;
 }
 
 .formGroup input::placeholder {
-  color: #7e9087;
+  color: #6b6259;
 }
 
 .formGroup input:focus {
-  border-color: #1f7a53;
-  box-shadow: 0 0 0 4px rgba(31, 122, 83, 0.12);
+  border-color: #5c4a36;
+  box-shadow: 0 0 0 4px rgba(92, 74, 54, 0.12);
   background-color: #ffffff;
 }
 
@@ -97,7 +97,7 @@
   margin-bottom: 18px;
   background: none;
   border: none;
-  color: #1f7a53;
+  color: #5c4a36;
   font-size: 0.98rem;
   cursor: pointer;
   font-weight: 500;
@@ -121,8 +121,8 @@
   margin-top: 8px;
   width: 100%;
   padding: 18px;
-  background: linear-gradient(135deg, #1f7a53, #2f9d6b);
-  color: #ffffff;
+  background: linear-gradient(135deg, #e8dccb, #f5f0e8);
+  color: #3d2f22;
   border: none;
   border-radius: 14px;
   font-size: 1.25rem;
@@ -133,7 +133,7 @@
 
 .loginButton:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(31, 122, 83, 0.18);
+  box-shadow: 0 10px 20px rgba(92, 74, 54, 0.18);
   opacity: 0.98;
 }
 
