@@ -1,40 +1,119 @@
 .frameworks-skills {
-  min-height: 100svh;
+  --beige: #f3f0e7;
+  --brown: #594936;
+  --brown-dark: #453828;
+  --text: #242424;
+  --muted: #737373;
+  --border: #e2ded6;
+
   display: grid;
-  place-items: center;
-  padding: 24px;
+  grid-template-columns: 44% 56%;
+  width: 100%;
+  min-height: 75vh;
+  background: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.frameworks-skills * {
   box-sizing: border-box;
-  background: #f3f7f4;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Partie gauche */
+
+.frameworks-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  background: var(--beige);
+  padding: 48px clamp(24px, 5vw, 76px);
+}
+
+.frameworks-brand {
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.frameworks-intro {
+  max-width: 450px;
+}
+
+.frameworks-intro h2 {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.frameworks-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.frameworks-sidebar-info {
+  border-top: 1px solid #dcd7cc;
+  padding-top: 20px;
+}
+
+.frameworks-sidebar-info h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.frameworks-sidebar-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Partie droite */
+
+.frameworks-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 48px clamp(20px, 5vw, 70px);
 }
 
 .frameworks-card {
   width: 100%;
-  max-width: 560px;
-  box-sizing: border-box;
+  max-width: 520px;
   text-align: left;
-  padding: 48px 48px 42px;
-  border: 1px solid #dbe7df;
-  border-radius: 22px;
-  box-shadow: 0 12px 35px rgba(19, 74, 51, 0.12);
-  background: #ffffff;
 }
 
 .frameworks-card h1 {
-  margin: 0 0 24px;
-  color: #0e2f22;
-  font-size: 2.4rem;
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: normal;
-  text-align: center;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+  text-align: left;
 }
+
+.frameworks-subtitle {
+  margin: 0 0 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Formulaire */
 
 .frameworks-form label {
   display: block;
   margin-bottom: 10px;
-  color: #102e22;
-  font-size: 1.05rem;
-  font-weight: 700;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .frameworks-input-row {
@@ -45,140 +124,223 @@
 .frameworks-input-row input {
   min-width: 0;
   flex: 1;
-  box-sizing: border-box;
-  border: 1px solid #cbd8d0;
-  border-radius: 14px;
-  padding: 18px;
-  font: inherit;
-  color: #17392b;
-  background: #fbfdfb;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
   outline: none;
-  transition: all 0.25s ease;
+  background: #ffffff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .frameworks-input-row input::placeholder {
-  color: #7e9087;
+  color: #929292;
 }
 
 .frameworks-input-row input:focus {
-  border-color: #1f7a53;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(31, 122, 83, 0.12);
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(89, 73, 54, 0.1);
 }
 
-.frameworks-input-row button,
-.frameworks-save-button {
-  border: 0;
-  border-radius: 14px;
-  padding: 18px;
-  font: inherit;
-  font-size: 1.1rem;
-  font-weight: 700;
+/* Boutons */
+
+.frameworks-skills .frameworks-add-button,
+.frameworks-skills .frameworks-save-button {
+  border: none;
+  border-radius: 5px;
+  padding: 13px 20px;
+  background: var(--brown);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  background: linear-gradient(135deg, #1f7a53, #2f9d6b);
-  color: #fff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: background 0.2s ease;
 }
 
-.frameworks-input-row button:hover,
-.frameworks-save-button:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(31, 122, 83, 0.18);
-}
-
-.frameworks-input-row button:active,
-.frameworks-save-button:active {
-  transform: translateY(0);
+.frameworks-skills .frameworks-add-button:hover,
+.frameworks-skills .frameworks-save-button:hover:not(:disabled) {
+  background: var(--brown-dark);
 }
 
 .frameworks-save-button {
   width: 100%;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .frameworks-save-button:disabled {
+  opacity: 0.6;
   cursor: wait;
-  opacity: 0.65;
+}
+
+.frameworks-skills button:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 4px;
+}
+
+/* Liste des compétences */
+
+.frameworks-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  margin-bottom: 14px;
+}
+
+.frameworks-list-header h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.frameworks-list-header span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .frameworks-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
   list-style: none;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 0;
 }
 
 .frameworks-tags li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #dbe7df;
-  background: #edf5f0;
-  color: #17392b;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 9px 5px 13px;
+  border: 1px solid #ded7ca;
+  border-radius: 20px;
+  background: var(--beige);
+  color: var(--brown);
+  font-size: 13px;
   font-weight: 600;
 }
 
+.frameworks-tags li span {
+  overflow-wrap: anywhere;
+}
+
 .frameworks-tags button {
-  width: 24px;
-  height: 24px;
-  border: 0;
-  border-radius: 50%;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
   padding: 0;
-  line-height: 24px;
-  cursor: pointer;
+  border: none;
+  border-radius: 50%;
   background: transparent;
-  color: #1f7a53;
+  color: var(--brown);
   font-size: 18px;
+  line-height: 23px;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .frameworks-tags button:hover {
-  background: rgba(31, 122, 83, 0.12);
+  background: #e1dbcf;
 }
 
-.frameworks-error,
-.frameworks-status,
+/* Liste vide */
+
 .frameworks-empty {
-  margin-top: 12px;
-  margin-bottom: 0;
+  margin: 0;
+  padding: 25px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 5px;
+  background: #faf9f6;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Messages de validation */
+
+.frameworks-error,
+.frameworks-success,
+.frameworks-status {
+  margin: 15px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .frameworks-error {
   color: #b42318;
   background: #fff2f0;
   border: 1px solid #f3c6c1;
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 12px 14px;
-  font-size: 0.95rem;
+}
+
+.frameworks-success {
+  color: #286043;
+  background: #edf5ee;
+  border: 1px solid #cfdfd1;
+  border-radius: 5px;
+  padding: 12px 14px;
 }
 
 .frameworks-status {
-  color: #4f6f61;
+  color: var(--muted);
 }
 
-.frameworks-empty {
-  color: #60756a;
-  text-align: center;
-  padding: 18px 12px;
-  border: 1px dashed #cbd8d0;
-  border-radius: 14px;
-}
+/* Adaptation aux tablettes */
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
+  .frameworks-skills {
+    grid-template-columns: 1fr;
+  }
+
+  .frameworks-sidebar {
+    padding: 32px 24px;
+    gap: 28px;
+  }
+
+  .frameworks-intro h2 {
+    font-size: 32px;
+  }
+
+  .frameworks-content {
+    padding: 32px 24px;
+  }
+
   .frameworks-card {
-    padding: 32px 22px 28px;
-    border-radius: 18px;
+    max-width: 600px;
+  }
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 480px) {
+  .frameworks-sidebar,
+  .frameworks-content {
+    padding: 24px 18px;
+  }
+
+  .frameworks-intro h2 {
+    font-size: 28px;
   }
 
   .frameworks-card h1 {
-    font-size: 2rem;
+    font-size: 23px;
   }
 
   .frameworks-input-row {
     flex-direction: column;
+  }
+
+  .frameworks-add-button {
+    width: 100%;
   }
 }

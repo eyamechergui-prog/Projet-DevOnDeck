@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 import '../providers/message_provider.dart';
 import 'auth_button.dart';
 import 'auth_message_box.dart';
@@ -18,9 +18,9 @@ Future<void> showContactDeveloperSheet(
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: ProfileColors.white,
+    backgroundColor: AuthColors.bgWhite,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
     ),
     builder: (sheetContext) => Padding(
       // remonte la feuille au-dessus du clavier
@@ -95,7 +95,7 @@ class _ContactDeveloperSheetState extends State<_ContactDeveloperSheet> {
             const Text(
               'DevOnDeck',
               style: TextStyle(
-                color: ProfileColors.green,
+                color: AuthColors.webHomeBrown,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1,
               ),
@@ -104,9 +104,10 @@ class _ContactDeveloperSheetState extends State<_ContactDeveloperSheet> {
             Text(
               'Contacter ${widget.developerName}',
               style: const TextStyle(
-                color: ProfileColors.heading,
+                color: AuthColors.webHomeInk,
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
+                letterSpacing: -0.4,
               ),
             ),
             const SizedBox(height: 16),
@@ -119,13 +120,20 @@ class _ContactDeveloperSheetState extends State<_ContactDeveloperSheet> {
               const SizedBox(height: 16),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).pop(),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AuthColors.webHomeInk,
+                  side: const BorderSide(color: AuthColors.webHomeLine),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
                 child: const Text('Fermer'),
               ),
             ] else ...[
               const Text(
                 'Votre message',
                 style: TextStyle(
-                  color: ProfileColors.inputLabel,
+                  color: AuthColors.webHomeInk,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -144,17 +152,17 @@ class _ContactDeveloperSheetState extends State<_ContactDeveloperSheet> {
                 decoration: InputDecoration(
                   hintText:
                       "Présentez votre organisation et le poste qui pourrait l'intéresser...",
-                  hintStyle: const TextStyle(color: ProfileColors.muted),
+                  hintStyle: const TextStyle(color: AuthColors.webHomeMuted),
                   filled: true,
-                  fillColor: ProfileColors.inputBackground,
+                  fillColor: AuthColors.bgWhite,
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: ProfileColors.inputBorder),
+                    borderRadius: BorderRadius.circular(6),
+                    borderSide: const BorderSide(color: AuthColors.webHomeLine),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                     borderSide: const BorderSide(
-                      color: ProfileColors.green,
+                      color: AuthColors.webHomeBrown,
                       width: 1.5,
                     ),
                   ),
@@ -169,6 +177,7 @@ class _ContactDeveloperSheetState extends State<_ContactDeveloperSheet> {
                 label: 'Envoyer le message',
                 loadingLabel: 'Envoi...',
                 isLoading: _isSending,
+                webStyle: true,
                 onPressed: _submit,
               ),
             ],

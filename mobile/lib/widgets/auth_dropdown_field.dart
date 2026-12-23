@@ -13,6 +13,7 @@ class AuthDropdownField extends StatelessWidget {
     this.error,
     this.isRequired = false,
     this.enabled = true,
+    this.borderRadius = 6,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class AuthDropdownField extends StatelessWidget {
   final String? error;
   final bool isRequired;
   final bool enabled;
+
+  /// Rayon des coins (6 px sur Auth.css, 8 px sur le profil organisation).
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -41,38 +45,48 @@ class AuthDropdownField extends StatelessWidget {
               if (isRequired)
                 const TextSpan(
                   text: ' *',
-                  style: TextStyle(color: AuthColors.registerError),
+                  style: TextStyle(color: AuthColors.error),
                 ),
             ],
           ),
           style: const TextStyle(
-            color: AuthColors.registerLabel,
-            fontWeight: FontWeight.w600,
-            fontSize: 14,
+            color: AuthColors.textMain,
+            fontWeight: FontWeight.w500,
+            fontSize: 13,
           ),
         ),
         const SizedBox(height: 6),
         Container(
+          height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: enabled ? AuthColors.bgWhite : AuthColors.bgBeigeSubtle,
             border: Border.all(
-              color: hasError
-                  ? AuthColors.registerError
-                  : AuthColors.registerInputBorder,
+              color: hasError ? AuthColors.error : AuthColors.border,
             ),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(borderRadius),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: options.contains(value) ? value : null,
               isExpanded: true,
+              isDense: true,
               hint: Text(
                 hint,
-                style: const TextStyle(color: Color(0xFF7E9087), fontSize: 14),
+                style: TextStyle(
+                  color: AuthColors.textMuted.withValues(alpha: 0.78),
+                  fontSize: 14,
+                ),
               ),
-              style: const TextStyle(color: Color(0xFF1F2E26), fontSize: 14),
-              icon: const Icon(Icons.expand_more, color: Color(0xFF7E9087)),
+              style: TextStyle(
+                color: enabled ? AuthColors.textMain : AuthColors.textMuted,
+                fontSize: 14,
+              ),
+              icon: const Icon(
+                Icons.expand_more,
+                color: AuthColors.textMuted,
+                size: 20,
+              ),
               items: [
                 for (final option in options)
                   DropdownMenuItem(
@@ -90,12 +104,12 @@ class AuthDropdownField extends StatelessWidget {
         ),
         if (hasError)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: 6),
             child: Text(
               error!,
               style: const TextStyle(
-                color: AuthColors.registerError,
-                fontSize: 12,
+                color: AuthColors.error,
+                fontSize: 12.5,
                 fontWeight: FontWeight.w500,
               ),
             ),

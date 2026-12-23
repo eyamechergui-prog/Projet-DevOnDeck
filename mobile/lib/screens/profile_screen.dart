@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../config/languages.dart';
 import '../config/developer_profile_colors.dart';
+import '../config/profile_colors.dart';
 import '../config/skills.dart';
 import '../models/developer_profile.dart';
 import '../providers/profile_provider.dart';
@@ -270,6 +271,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             else if (provider.loadError != null)
                               ProfileStatusMessage(
                                 successColor: DeveloperProfileColors.accent,
+                                errorColor: ProfileColors.error,
                                 message: provider.loadError!,
                                 isSuccess: false,
                               )
@@ -420,6 +422,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         if (provider.message case final message?)
           ProfileStatusMessage(
             successColor: DeveloperProfileColors.accent,
+            errorColor: ProfileColors.error,
             message: message,
             isSuccess: provider.messageIsSuccess == true,
           ),
@@ -466,6 +469,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (_languagesMessage case final message?)
             ProfileStatusMessage(
               successColor: DeveloperProfileColors.accent,
+              errorColor: ProfileColors.error,
               message: message,
               isSuccess: _languagesMessageIsSuccess,
             ),
@@ -646,6 +650,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (_skillsMessage case final message?)
                   ProfileStatusMessage(
                     successColor: DeveloperProfileColors.accent,
+                    errorColor: ProfileColors.error,
                     message: message,
                     isSuccess: _skillsMessageIsSuccess,
                   ),
