@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 import '../providers/developer_search_provider.dart';
 import '../providers/message_provider.dart';
 import '../widgets/contact_developer_sheet.dart';
@@ -69,7 +69,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.pageBackground,
+      backgroundColor: AuthColors.webHomeBackground,
       body: SafeArea(
         child: Consumer<DeveloperSearchProvider>(
           builder: (context, provider, _) {
@@ -105,7 +105,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                               child: Center(
                                 child: Text(
                                   'Filtrage des profils développeurs en cours...',
-                                  style: TextStyle(color: ProfileColors.muted),
+                                  style: TextStyle(color: AuthColors.webHomeMuted),
                                 ),
                               ),
                             )
@@ -113,16 +113,16 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                             Container(
                               padding: const EdgeInsets.all(24),
                               decoration: BoxDecoration(
-                                color: ProfileColors.white,
+                                color: AuthColors.bgWhite,
                                 border: Border.all(
-                                  color: ProfileColors.cardBorder,
+                                  color: AuthColors.webHomeLine,
                                 ),
-                                borderRadius: BorderRadius.circular(18),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Text(
                                 'Aucun profil ne correspond aux compétences et filtres sélectionnés.',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: ProfileColors.muted),
+                                style: TextStyle(color: AuthColors.webHomeMuted),
                               ),
                             )
                           else
@@ -162,14 +162,14 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: ProfileColors.white,
-        border: Border.all(color: ProfileColors.cardBorder),
-        borderRadius: BorderRadius.circular(22),
+        color: AuthColors.webHomeWhite,
+        border: Border.all(color: AuthColors.webHomeLine),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF134A33).withValues(alpha: 0.08),
-            blurRadius: 35,
-            offset: const Offset(0, 12),
+            color: const Color(0xFF1A1A1A).withValues(alpha: 0.04),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -182,7 +182,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
               const Text(
                 'DevOnDeck',
                 style: TextStyle(
-                  color: ProfileColors.green,
+                  color: AuthColors.webHomeBrown,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1,
                 ),
@@ -190,12 +190,12 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
               if (widget.onOpenDirectory != null)
                 TextButton(
                   onPressed: widget.onOpenDirectory,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AuthColors.webHomeBrown,
+                  ),
                   child: const Text(
                     'Voir tous les développeurs →',
-                    style: TextStyle(
-                      color: ProfileColors.green,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
             ],
@@ -204,21 +204,22 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
           Text(
             'Recherche par compétences',
             style: TextStyle(
-              color: ProfileColors.heading,
+              color: AuthColors.webHomeInk,
               fontSize: isWide ? 28 : 23,
               fontWeight: FontWeight.w700,
+              letterSpacing: -0.4,
             ),
           ),
           const SizedBox(height: 6),
           const Text(
             'Sélectionnez une ou plusieurs compétences et affinez vos filtres pour trouver les profils adaptés.',
-            style: TextStyle(color: ProfileColors.muted, height: 1.5),
+            style: TextStyle(color: AuthColors.webHomeMuted, height: 1.5),
           ),
           const SizedBox(height: 20),
           const Text(
             'Compétences recherchées',
             style: TextStyle(
-              color: ProfileColors.inputLabel,
+              color: AuthColors.webHomeInk,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -235,14 +236,15 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
               const SizedBox(width: 10),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: ProfileColors.green,
-                  foregroundColor: ProfileColors.white,
+                  backgroundColor: AuthColors.webHomeBrown,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
+                    horizontal: 20,
                     vertical: 15,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(4),
                   ),
                 ),
                 onPressed: () => _submitSkill(provider),
@@ -264,16 +266,16 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                       label: Text(
                         skill,
                         style: const TextStyle(
-                          color: ProfileColors.white,
+                          color: AuthColors.bgWhite,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      backgroundColor: ProfileColors.green,
-                      deleteIconColor: ProfileColors.white,
+                      backgroundColor: AuthColors.webHomeBrown,
+                      deleteIconColor: AuthColors.bgWhite,
                       onDeleted: () => provider.removeSkill(skill),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999),
-                        side: const BorderSide(color: ProfileColors.green),
+                        borderRadius: BorderRadius.circular(4),
+                        side: const BorderSide(color: AuthColors.webHomeBrown),
                       ),
                     ),
                   )
@@ -285,7 +287,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
             const Text(
               'Compétences disponibles :',
               style: TextStyle(
-                color: ProfileColors.muted,
+                color: AuthColors.webHomeMuted,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
               ),
@@ -301,19 +303,22 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                 return FilterChip(
                   label: Text(isSelected ? '✓ $skill' : '+ $skill'),
                   selected: isSelected,
-                  selectedColor: const Color(0xFFEDF7F1),
-                  checkmarkColor: ProfileColors.green,
+                  selectedColor: AuthColors.webHomeCream,
+                  checkmarkColor: AuthColors.webHomeBrown,
                   showCheckmark: false,
-                  backgroundColor: ProfileColors.inputBackground,
-                  side: BorderSide(
-                    color: isSelected
-                        ? ProfileColors.green
-                        : ProfileColors.inputBorder,
+                  backgroundColor: AuthColors.webHomeWhite,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                    side: BorderSide(
+                      color: isSelected
+                          ? AuthColors.webHomeBrown
+                          : AuthColors.webHomeLine,
+                    ),
                   ),
                   labelStyle: TextStyle(
                     color: isSelected
-                        ? ProfileColors.green
-                        : ProfileColors.text,
+                        ? AuthColors.webHomeBrown
+                        : AuthColors.webHomeInk,
                     fontWeight: FontWeight.w600,
                     fontSize: 12.5,
                   ),
@@ -331,7 +336,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                 const Text(
                   'Mot-clé (nom, titre, ville)',
                   style: TextStyle(
-                    color: ProfileColors.inputLabel,
+                    color: AuthColors.webHomeInk,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -349,7 +354,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                 const Text(
                   'Mode de filtrage',
                   style: TextStyle(
-                    color: ProfileColors.inputLabel,
+                    color: AuthColors.webHomeInk,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -393,7 +398,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                 const Text(
                   "Niveau d'expérience",
                   style: TextStyle(
-                    color: ProfileColors.inputLabel,
+                    color: AuthColors.webHomeInk,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -428,7 +433,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                 const Text(
                   'Disponibilité',
                   style: TextStyle(
-                    color: ProfileColors.inputLabel,
+                    color: AuthColors.webHomeInk,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -459,7 +464,7 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
             ),
           ),
           const SizedBox(height: 18),
-          const Divider(height: 1, color: ProfileColors.cardBorder),
+          const Divider(height: 1, color: AuthColors.webHomeLineSoft),
           const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -469,16 +474,16 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
                     ? 'Recherche en cours...'
                     : '${provider.results.length} profil(s) trouvé(s)',
                 style: const TextStyle(
-                  color: ProfileColors.heading,
+                  color: AuthColors.webHomeInk,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: ProfileColors.text,
-                  side: const BorderSide(color: ProfileColors.inputBorder),
+                  foregroundColor: AuthColors.webHomeBrown,
+                  side: const BorderSide(color: AuthColors.webHomeLine),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
                 onPressed: () => _reset(provider),
@@ -508,17 +513,17 @@ class _DeveloperSearchScreenState extends State<DeveloperSearchScreen> {
   InputDecoration _inputDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: ProfileColors.muted, fontSize: 14),
+      hintStyle: const TextStyle(color: AuthColors.webHomeMuted, fontSize: 14),
       filled: true,
-      fillColor: ProfileColors.inputBackground,
+      fillColor: AuthColors.webHomeWhite,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: ProfileColors.inputBorder),
+        borderRadius: BorderRadius.circular(6),
+        borderSide: const BorderSide(color: AuthColors.webHomeLine),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: ProfileColors.green, width: 1.5),
+        borderRadius: BorderRadius.circular(6),
+        borderSide: const BorderSide(color: AuthColors.webHomeBrown, width: 1.5),
       ),
     );
   }
