@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 
 class ProfileStatusMessage extends StatelessWidget {
   const ProfileStatusMessage({
@@ -19,7 +19,7 @@ class ProfileStatusMessage extends StatelessWidget {
       child: Text(
         message,
         style: TextStyle(
-          color: isSuccess ? ProfileColors.green : ProfileColors.error,
+          color: isSuccess ? AuthColors.webHomeBrown : AuthColors.error,
           fontSize: 15,
         ),
       ),

@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/auth_colors.dart';
-import '../config/profile_colors.dart';
 import '../models/auth_session.dart';
 import '../models/selected_file.dart';
 import '../services/auth_service.dart';
+import '../widgets/auth_links.dart';
 import '../widgets/auth_message_box.dart';
 import '../widgets/developer_register_form.dart';
 import '../widgets/devondeck_brand.dart';
 import '../widgets/organization_register_form.dart';
 
 /// Écran d'inscription (US-20 et US-21) : un sélecteur "Développeur /
-/// Organisation" et le formulaire correspondant, comme Register.jsx.
+/// Organisation" et le formulaire correspondant, aux couleurs beige et blanc.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -87,12 +87,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final isDeveloper = _accountType == UserRole.developer;
 
     return Scaffold(
-      backgroundColor: AuthColors.registerBackground,
+      backgroundColor: AuthColors.bgBeige,
       appBar: AppBar(
-        backgroundColor: AuthColors.registerBackground,
+        backgroundColor: AuthColors.bgBeige,
         elevation: 0,
         scrolledUnderElevation: 0,
-        iconTheme: const IconThemeData(color: AuthColors.registerGreen),
+        iconTheme: const IconThemeData(color: AuthColors.accent),
       ),
       body: SafeArea(
         child: Center(
@@ -108,12 +108,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Container(
                   padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AuthColors.bgWhite,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: ProfileColors.cardBorder),
+                    border: Border.all(color: AuthColors.border),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.07),
+                        color: AuthColors.accent.withValues(alpha: 0.08),
                         blurRadius: 30,
                         offset: const Offset(0, 8),
                       ),
@@ -127,7 +127,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ? 'Créer un compte Développeur'
                             : 'Créer un compte Organisation',
                         style: const TextStyle(
-                          color: Color(0xFF222222),
+                          color: AuthColors.textMain,
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                         ),
@@ -138,7 +138,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ? 'Valorisez vos compétences et postulez aux meilleures offres tech.'
                             : 'Publiez vos offres tech et trouvez les meilleurs profils.',
                         style: const TextStyle(
-                          color: AuthColors.registerMuted,
+                          color: AuthColors.textMuted,
                           fontSize: 14,
                         ),
                       ),
@@ -164,26 +164,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  children: [
-                    const Text(
-                      'Vous avez déjà un compte ? ',
-                      style: TextStyle(color: Color(0xFF666666)),
-                    ),
-                    GestureDetector(
-                      onTap: _isLoading
-                          ? null
-                          : () => Navigator.of(context).pop(),
-                      child: const Text(
-                        'Se connecter',
-                        style: TextStyle(
-                          color: AuthColors.registerGreen,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
+                AuthFooterLink(
+                  prompt: 'Vous avez déjà un compte ? ',
+                  linkLabel: 'Se connecter',
+                  onTap: _isLoading
+                      ? null
+                      : () => Navigator.of(context).pop(),
                 ),
               ],
             ),
@@ -198,9 +184,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AuthColors.bgWhite,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: ProfileColors.cardBorder),
+        border: Border.all(color: AuthColors.border),
       ),
       child: Row(
         children: [
@@ -248,9 +234,9 @@ class _SwitcherTab extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         decoration: BoxDecoration(
-          color: isActive ? AuthColors.chipBackground : Colors.transparent,
+          color: isActive ? AuthColors.bgBeige : Colors.transparent,
           border: Border.all(
-            color: isActive ? AuthColors.registerGreen : Colors.transparent,
+            color: isActive ? AuthColors.accent : Colors.transparent,
             width: 2,
           ),
           borderRadius: BorderRadius.circular(12),
@@ -260,9 +246,7 @@ class _SwitcherTab extends StatelessWidget {
             Text(
               title,
               style: TextStyle(
-                color: isActive
-                    ? AuthColors.registerGreen
-                    : ProfileColors.heading,
+                color: isActive ? AuthColors.accent : AuthColors.textMain,
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
               ),
@@ -271,7 +255,10 @@ class _SwitcherTab extends StatelessWidget {
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFF5F7368), fontSize: 12),
+              style: const TextStyle(
+                color: AuthColors.textMuted,
+                fontSize: 12,
+              ),
             ),
           ],
         ),

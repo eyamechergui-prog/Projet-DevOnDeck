@@ -378,10 +378,10 @@ class _OrganizationRegisterFormState extends State<OrganizationRegisterForm> {
         ],
         const SizedBox(height: 16),
         AuthButton(
-          label: "Créer le compte de l'organisation",
-          loadingLabel: "Création du compte organisation...",
+          label: 'Créer le compte organisation',
+          loadingLabel: 'Création du compte organisation...',
           isLoading: widget.isLoading,
-          compact: true,
+          webStyle: true,
           onPressed: _submit,
         ),
       ],

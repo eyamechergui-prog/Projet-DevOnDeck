@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../config/auth_colors.dart';
-import '../config/profile_colors.dart';
 
 /// Logo texte "DevOnDeck" et slogan, comme sur la version web.
 class DevOnDeckBrand extends StatelessWidget {
@@ -17,10 +16,10 @@ class DevOnDeckBrand extends StatelessWidget {
           'DevOnDeck',
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: ProfileColors.green,
+            color: AuthColors.textMain,
             fontSize: fontSize,
             fontWeight: FontWeight.w800,
-            letterSpacing: -1,
+            letterSpacing: -fontSize * 0.03,
           ),
         ),
         const SizedBox(height: 8),
@@ -28,7 +27,7 @@ class DevOnDeckBrand extends StatelessWidget {
           'Le recrutement tech, pensé autrement.',
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: AuthColors.slogan,
+            color: AuthColors.textEditorialMuted,
             fontSize: 15,
             fontWeight: FontWeight.w500,
           ),

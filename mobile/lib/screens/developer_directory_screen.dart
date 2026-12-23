@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 import '../providers/developer_directory_provider.dart';
 import '../providers/message_provider.dart';
 import '../widgets/contact_developer_sheet.dart';
@@ -31,7 +31,7 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.pageBackground,
+      backgroundColor: AuthColors.webHomeBackground,
       body: SafeArea(
         child: Consumer<DeveloperDirectoryProvider>(
           builder: (context, provider, _) {
@@ -49,7 +49,7 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                     child: SizedBox(
                       width: contentWidth,
                       child: RefreshIndicator(
-                        color: ProfileColors.green,
+                        color: AuthColors.webHomeBrown,
                         onRefresh: provider.loadDevelopers,
                         child: ListView(
                           padding: EdgeInsets.symmetric(
@@ -66,7 +66,7 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                                   child: Text(
                                     'Chargement des développeurs disponibles...',
                                     style: TextStyle(
-                                      color: ProfileColors.muted,
+                                      color: AuthColors.webHomeMuted,
                                     ),
                                   ),
                                 ),
@@ -81,6 +81,15 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                                 alignment: Alignment.centerLeft,
                                 child: OutlinedButton(
                                   onPressed: provider.loadDevelopers,
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: AuthColors.webHomeBrown,
+                                    side: const BorderSide(
+                                      color: AuthColors.webHomeLine,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
                                   child: const Text('Réessayer'),
                                 ),
                               ),
@@ -88,16 +97,16 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                               Container(
                                 padding: const EdgeInsets.all(24),
                                 decoration: BoxDecoration(
-                                  color: ProfileColors.white,
+                                  color: AuthColors.webHomeWhite,
                                   border: Border.all(
-                                    color: ProfileColors.cardBorder,
+                                    color: AuthColors.webHomeLine,
                                   ),
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Text(
                                   'Aucun développeur disponible pour le moment.',
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(color: ProfileColors.muted),
+                                  style: TextStyle(color: AuthColors.webHomeMuted),
                                 ),
                               )
                             else
@@ -138,14 +147,14 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: ProfileColors.white,
-        border: Border.all(color: ProfileColors.cardBorder),
-        borderRadius: BorderRadius.circular(22),
+        color: AuthColors.webHomeWhite,
+        border: Border.all(color: AuthColors.webHomeLine),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF134A33).withValues(alpha: 0.08),
-            blurRadius: 35,
-            offset: const Offset(0, 12),
+            color: const Color(0xFF1A1A1A).withValues(alpha: 0.04),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -158,7 +167,7 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
               const Text(
                 'DevOnDeck',
                 style: TextStyle(
-                  color: ProfileColors.green,
+                  color: AuthColors.webHomeBrown,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1,
                 ),
@@ -166,12 +175,12 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
               if (widget.onOpenSearch != null)
                 TextButton(
                   onPressed: widget.onOpenSearch,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AuthColors.webHomeBrown,
+                  ),
                   child: const Text(
                     'Filtrer par compétences →',
-                    style: TextStyle(
-                      color: ProfileColors.green,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
             ],
@@ -187,15 +196,19 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                     Text(
                       'Développeurs disponibles',
                       style: TextStyle(
-                        color: ProfileColors.heading,
+                        color: AuthColors.webHomeInk,
                         fontSize: isWide ? 28 : 24,
                         fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
                       ),
                     ),
                     const SizedBox(height: 6),
                     const Text(
                       'Consultez les profils disponibles afin d\'identifier des candidats potentiels.',
-                      style: TextStyle(color: ProfileColors.muted, height: 1.5),
+                      style: TextStyle(
+                        color: AuthColors.webHomeMuted,
+                        height: 1.5,
+                      ),
                     ),
                   ],
                 ),
@@ -208,16 +221,16 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEDF7F1),
-                    border: Border.all(color: const Color(0xFFB9DEC8)),
-                    borderRadius: BorderRadius.circular(14),
+                    color: AuthColors.webHomeCream,
+                    border: Border.all(color: AuthColors.webHomeLine),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Column(
                     children: [
                       Text(
                         '${provider.developers.length}',
                         style: const TextStyle(
-                          color: ProfileColors.green,
+                          color: AuthColors.webHomeBrown,
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                         ),
@@ -225,7 +238,7 @@ class _DeveloperDirectoryScreenState extends State<DeveloperDirectoryScreen> {
                       const Text(
                         'disponible(s)',
                         style: TextStyle(
-                          color: ProfileColors.heading,
+                          color: AuthColors.webHomeInk,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),

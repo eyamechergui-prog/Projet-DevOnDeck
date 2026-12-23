@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 import '../models/offre.dart';
 import '../services/offre_service.dart';
 import '../widgets/profile_status_message.dart';
@@ -88,7 +88,7 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
             onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text(
               'Supprimer',
-              style: TextStyle(color: ProfileColors.error),
+              style: TextStyle(color: AuthColors.error),
             ),
           ),
         ],
@@ -118,16 +118,16 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: BoxDecoration(
-        color: ProfileColors.skillBackground,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: ProfileColors.skillBorder),
+        color: AuthColors.webHomeCream,
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: AuthColors.webHomeLine),
       ),
       child: Text(
         texte,
         style: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
-          color: ProfileColors.heading,
+          color: AuthColors.webHomeInk,
         ),
       ),
     );
@@ -135,14 +135,14 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
 
   BoxDecoration _decorationCarte() {
     return BoxDecoration(
-      color: ProfileColors.white,
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(color: ProfileColors.cardBorder),
+      color: AuthColors.webHomeWhite,
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: AuthColors.webHomeLine),
       boxShadow: [
         BoxShadow(
-          color: const Color(0xFF134A33).withValues(alpha: 0.08),
-          blurRadius: 35,
-          offset: const Offset(0, 12),
+          color: const Color(0xFF1A1A1A).withValues(alpha: 0.04),
+          blurRadius: 18,
+          offset: const Offset(0, 6),
         ),
       ],
     );
@@ -160,15 +160,16 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
           const Text(
             'Mes offres',
             style: TextStyle(
-              color: ProfileColors.heading,
+              color: AuthColors.webHomeInk,
               fontSize: 24,
               fontWeight: FontWeight.w700,
+              letterSpacing: -0.4,
             ),
           ),
           const SizedBox(height: 6),
           const Text(
             'Publiez et gérez les postes que vous proposez aux développeurs.',
-            style: TextStyle(color: ProfileColors.muted, height: 1.5),
+            style: TextStyle(color: AuthColors.webHomeMuted, height: 1.5),
           ),
           const SizedBox(height: 16),
           FilledButton.icon(
@@ -176,10 +177,12 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
             icon: const Icon(Icons.add),
             label: const Text('Ajouter un poste'),
             style: FilledButton.styleFrom(
-              backgroundColor: ProfileColors.green,
+              backgroundColor: AuthColors.webHomeBrown,
+              foregroundColor: Colors.white,
+              elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(4),
               ),
             ),
           ),
@@ -207,14 +210,14 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: ProfileColors.heading,
+                    color: AuthColors.webHomeInk,
                   ),
                 ),
               ),
               IconButton(
                 icon: const Icon(
                   Icons.delete_outline,
-                  color: ProfileColors.error,
+                  color: AuthColors.error,
                 ),
                 tooltip: "Supprimer l'offre",
                 onPressed: () => _supprimerOffre(offre),
@@ -226,7 +229,7 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
             offre.description,
             style: const TextStyle(
               fontSize: 14,
-              color: ProfileColors.text,
+              color: AuthColors.webHomeInk,
               height: 1.5,
             ),
           ),
@@ -241,7 +244,7 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
             const SizedBox(height: 14),
             Text(
               'Publiée le : ${offre.dateAffichee}',
-              style: const TextStyle(fontSize: 12, color: ProfileColors.muted),
+              style: const TextStyle(fontSize: 12, color: AuthColors.webHomeMuted),
             ),
           ],
         ],
@@ -252,14 +255,14 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.pageBackground,
+      backgroundColor: AuthColors.webHomeBackground,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 860),
             // RefreshIndicator : on tire vers le bas pour recharger
             child: RefreshIndicator(
-              color: ProfileColors.green,
+              color: AuthColors.webHomeBrown,
               onRefresh: _chargerOffres,
               child: ListView(
                 padding: const EdgeInsets.all(16),
@@ -272,7 +275,7 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
                       padding: EdgeInsets.symmetric(vertical: 28),
                       child: Center(
                         child: CircularProgressIndicator(
-                          color: ProfileColors.green,
+                          color: AuthColors.webHomeBrown,
                         ),
                       ),
                     ),
@@ -284,6 +287,15 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
                       alignment: Alignment.centerLeft,
                       child: OutlinedButton(
                         onPressed: _chargerOffres,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AuthColors.webHomeBrown,
+                          side: const BorderSide(
+                            color: AuthColors.webHomeLine,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
                         child: const Text('Réessayer'),
                       ),
                     ),
@@ -293,14 +305,14 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
                     Container(
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: ProfileColors.white,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: ProfileColors.cardBorder),
+                        color: AuthColors.webHomeWhite,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AuthColors.webHomeLine),
                       ),
                       child: const Text(
                         'Aucune offre publiée pour le moment',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: ProfileColors.muted),
+                        style: TextStyle(color: AuthColors.webHomeMuted),
                       ),
                     ),
 

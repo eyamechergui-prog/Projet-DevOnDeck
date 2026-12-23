@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/auth_colors.dart';
-import '../config/profile_colors.dart';
 import '../providers/auth_provider.dart';
 import '../utils/auth_validators.dart';
 import '../widgets/auth_button.dart';
+import '../widgets/auth_links.dart';
 import '../widgets/auth_message_box.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/devondeck_brand.dart';
 import 'register_screen.dart';
 
 /// Écran de connexion commun aux développeurs et aux organisations (US-22).
-/// Mise en page inspirée de Login.jsx / Login.module.css.
+/// Mise en page mobile sur une seule colonne, aux couleurs beige et blanc.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -97,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final infoMessage = context.watch<AuthProvider>().infoMessage;
 
     return Scaffold(
-      backgroundColor: AuthColors.loginBackground,
+      backgroundColor: AuthColors.bgBeige,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -107,14 +107,14 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Container(
                 padding: const EdgeInsets.fromLTRB(22, 32, 22, 28),
                 decoration: BoxDecoration(
-                  color: ProfileColors.white,
+                  color: AuthColors.bgWhite,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: ProfileColors.cardBorder),
+                  border: Border.all(color: AuthColors.border),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF134A33).withValues(alpha: 0.12),
-                      blurRadius: 35,
-                      offset: const Offset(0, 12),
+                      color: AuthColors.accent.withValues(alpha: 0.08),
+                      blurRadius: 30,
+                      offset: const Offset(0, 10),
                     ),
                   ],
                 ),
@@ -127,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       'Connexion',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: ProfileColors.heading,
+                        color: AuthColors.textMain,
                         fontSize: 30,
                         fontWeight: FontWeight.w700,
                       ),
@@ -137,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       'Bienvenue sur votre plateforme de recrutement.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: ProfileColors.muted,
+                        color: AuthColors.textMuted,
                         fontSize: 16,
                         height: 1.5,
                       ),
@@ -171,55 +171,40 @@ class _LoginScreenState extends State<LoginScreen> {
                       obscureText: !_showPassword,
                       keyboardType: TextInputType.visiblePassword,
                       textInputAction: TextInputAction.done,
-                      onChanged: (_) => _clearMessages('password'),
-                      onSubmitted: (_) => _submit(),
-                    ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
+                      labelTrailing: AuthInlineButton(
+                        label: _showPassword
+                            ? 'Masquer le mot de passe'
+                            : 'Afficher le mot de passe',
+                        fontSize: 12.5,
                         onPressed: _isLoading
                             ? null
                             : () => setState(
                                 () => _showPassword = !_showPassword,
                               ),
-                        child: Text(
-                          _showPassword
-                              ? 'Masquer le mot de passe'
-                              : 'Afficher le mot de passe',
-                          style: const TextStyle(color: ProfileColors.green),
-                        ),
                       ),
+                      onChanged: (_) => _clearMessages('password'),
+                      onSubmitted: (_) => _submit(),
                     ),
                     if (_generalError != null) ...[
+                      const SizedBox(height: 18),
                       AuthMessageBox(message: _generalError!),
-                      const SizedBox(height: 16),
                     ],
+                    const SizedBox(height: 22),
                     AuthButton(
                       label: 'Se connecter',
                       loadingLabel: 'Connexion en cours...',
                       isLoading: _isLoading,
+                      webStyle: true,
                       onPressed: _submit,
                     ),
-                    const SizedBox(height: 20),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        const Text(
-                          "Vous n'avez pas encore de compte ? ",
-                          style: TextStyle(color: ProfileColors.muted),
-                        ),
-                        GestureDetector(
-                          onTap: _isLoading ? null : _openRegister,
-                          child: const Text(
-                            'Créer un compte',
-                            style: TextStyle(
-                              color: ProfileColors.green,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
+                    const Divider(
+                      height: 32,
+                      color: AuthColors.border,
+                    ),
+                    AuthFooterLink(
+                      prompt: "Vous n'avez pas encore de compte ? ",
+                      linkLabel: 'Créer un compte',
+                      onTap: _isLoading ? null : _openRegister,
                     ),
                   ],
                 ),

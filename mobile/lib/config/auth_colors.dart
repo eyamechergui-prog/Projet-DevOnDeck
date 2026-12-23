@@ -1,26 +1,66 @@
 import 'package:flutter/material.dart';
 
-/// Couleurs des écrans de connexion et d'inscription.
-/// Elles viennent de Login.module.css et Register.module.css (version web).
-/// Les couleurs communes avec le profil restent dans ProfileColors.
+/// Palette des écrans de connexion, d'inscription et du profil organisation.
+/// Elle reprend exactement les variables de Auth.css et
+/// OrganizationProfilePage.module.css (version web).
 class AuthColors {
-  // Page de connexion (Login.module.css)
-  static const Color loginBackground = Color(0xFFF3F7F4);
-  static const Color slogan = Color(0xFF4F6F61);
-  static const Color errorBackground = Color(0xFFFFF2F0);
-  static const Color errorBorder = Color(0xFFF3C6C1);
+  // Fonds
+  static const Color bgWhite = Color(0xFFFFFFFF);
+  static const Color bgBeige = Color(0xFFF5F0E8);
+  static const Color bgBeigeSubtle = Color(0xFFFAF7F2);
+  static const Color bgBeigeStrong = Color(0xFFE8DCCB);
 
-  // Pages d'inscription (Register.module.css)
-  static const Color registerBackground = Color(0xFFF4F7F5);
-  static const Color registerGreen = Color(0xFF087F50);
-  static const Color registerGreenDark = Color(0xFF06663F);
-  static const Color registerInputBorder = Color(0xFFD5E0D9);
-  static const Color registerLabel = Color(0xFF333333);
-  static const Color registerError = Color(0xFFD93025);
-  static const Color registerErrorBorder = Color(0xFFF5C2C0);
-  static const Color registerMuted = Color(0xFF66776D);
-  static const Color chipBackground = Color(0xFFEDF7F1);
-  static const Color chipBorder = Color(0xFFB9DEC8);
-  static const Color chipText = Color(0xFF0E4A31);
-  static const Color sectionDivider = Color(0xFFEBF2ED);
+  // Bordures
+  static const Color border = Color(0xFFE0D6C6);
+  static const Color borderSubtle = Color(0xFFE2D8C9);
+  static const Color borderHover = Color(0xFFC8BAA4);
+
+  // Textes
+  static const Color textMain = Color(0xFF1A1816);
+  static const Color textEditorialMuted = Color(0xFF5C544B);
+  static const Color textMuted = Color(0xFF6B6259);
+
+  // Accent brun
+  static const Color accent = Color(0xFF5C4A36);
+  static const Color accentHover = Color(0xFF473929);
+
+  // Erreurs
+  static const Color error = Color(0xFFB44134);
+  static const Color errorBg = Color(0xFFFDF5F3);
+  static const Color errorBorder = Color(0xFFE6C6C1);
+
+  // Bouton principal beige
+  static const Color primaryBorder = Color(0xFFD8C7AE);
+  static const Color primaryText = Color(0xFF3D2F22);
+  static const Color primaryHover = Color(0xFFDCCBB3);
+
+  // Fond de la page d'accueil web (Home.module.css : --cream)
+  static const Color webHomeBackground = Color(0xFFF5F1E8);
+
+  // Palette complète de la page d'accueil web (Home.module.css)
+  static const Color webHomeCream = Color(0xFFF5F1E8);
+  static const Color webHomeWhite = Color(0xFFFFFFFF);
+  static const Color webHomeBrown = Color(0xFF5C4A36);
+  static const Color webHomeBrownDark = Color(0xFF4A3B2A);
+  static const Color webHomeInk = Color(0xFF1A1A1A);
+  static const Color webHomeMuted = Color(0xFF5F5A52);
+  static const Color webHomeLine = Color(0xFFD9D6CF);
+  static const Color webHomeLineSoft = Color(0xFFEBE4DA);
+
+  // Anciens noms conservés pour les écrans qui les utilisaient encore.
+  static const Color loginBackground = bgBeige;
+  static const Color slogan = textEditorialMuted;
+  static const Color errorBackground = errorBg;
+  static const Color registerBackground = bgWhite;
+  static const Color registerGreen = accent;
+  static const Color registerGreenDark = accentHover;
+  static const Color registerInputBorder = border;
+  static const Color registerLabel = textMain;
+  static const Color registerError = error;
+  static const Color registerErrorBorder = errorBorder;
+  static const Color registerMuted = textMuted;
+  static const Color chipBackground = bgBeigeSubtle;
+  static const Color chipBorder = border;
+  static const Color chipText = textMain;
+  static const Color sectionDivider = border;
 }
