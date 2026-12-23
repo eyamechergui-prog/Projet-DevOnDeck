@@ -6,13 +6,16 @@ import '../models/auth_session.dart';
 import '../providers/auth_provider.dart';
 import '../providers/developer_directory_provider.dart';
 import '../providers/developer_search_provider.dart';
+import '../providers/message_provider.dart';
 import '../providers/profile_provider.dart';
 import '../services/developer_directory_service.dart';
 import '../services/developer_search_service.dart';
+import '../services/message_service.dart';
 import '../services/profile_service.dart';
 import 'developer_directory_screen.dart';
 import 'developer_search_screen.dart';
 import 'mes_offres_screen.dart';
+import 'messages_screen.dart';
 import 'profile_screen.dart';
 
 /// Espace de l'utilisateur connecté, avec le bouton de déconnexion.
@@ -39,6 +42,38 @@ class _HomeShellState extends State<HomeShell> {
 
   // Organisation : true = écran « Mes offres » (publier / consulter / supprimer).
   bool _showOffres = false;
+
+  // US-35 : messagerie, créée ici pour être partagée par la barre du haut,
+  // l'annuaire, la recherche et l'écran des messages.
+  final MessageProvider _messages = MessageProvider(MessageService());
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.session.isDeveloper) {
+      _messages.refreshUnreadCount();
+    }
+  }
+
+  @override
+  void dispose() {
+    _messages.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openMessages() async {
+    final isDeveloper = widget.session.isDeveloper;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ChangeNotifierProvider.value(
+          value: _messages,
+          child: MessagesScreen(isDeveloper: isDeveloper),
+        ),
+      ),
+    );
+    // le développeur a pu lire des messages : on met le badge à jour
+    if (isDeveloper) _messages.refreshUnreadCount();
+  }
 
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
@@ -100,7 +135,9 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final isDeveloper = widget.session.isDeveloper;
 
-    return PopScope(
+    return ChangeNotifierProvider.value(
+      value: _messages,
+      child: PopScope(
       // Le bouton retour d'Android revient de la recherche vers l'annuaire.
       canPop: isDeveloper || (!_showSearch && !_showOffres),
       onPopInvokedWithResult: (didPop, _) {
@@ -136,6 +173,18 @@ class _HomeShellState extends State<HomeShell> {
                 color: ProfileColors.green,
                 tooltip: _showOffres ? 'Développeurs' : 'Mes offres',
               ),
+            Consumer<MessageProvider>(
+              builder: (context, messages, _) => IconButton(
+                onPressed: _openMessages,
+                tooltip: isDeveloper ? 'Mes messages' : 'Messages envoyés',
+                color: ProfileColors.green,
+                icon: Badge(
+                  isLabelVisible: isDeveloper && messages.unreadCount > 0,
+                  label: Text('${messages.unreadCount}'),
+                  child: const Icon(Icons.mail_outline),
+                ),
+              ),
+            ),
             IconButton(
               onPressed: _confirmLogout,
               icon: const Icon(Icons.logout),
@@ -145,6 +194,7 @@ class _HomeShellState extends State<HomeShell> {
           ],
         ),
         body: isDeveloper ? _buildDeveloperSpace() : _buildOrganizationSpace(),
+      ),
       ),
     );
   }

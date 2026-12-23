@@ -8,11 +8,15 @@ class DeveloperSearchResultCard extends StatelessWidget {
   const DeveloperSearchResultCard({
     required this.developer,
     this.padding = const EdgeInsets.all(22),
+    this.onContact,
     super.key,
   });
 
   final DeveloperSearchResult developer;
   final EdgeInsetsGeometry padding;
+
+  /// Bouton "Contacter" (US-35) : affiché seulement si fourni.
+  final VoidCallback? onContact;
 
   @override
   Widget build(BuildContext context) {
@@ -211,6 +215,23 @@ class DeveloperSearchResultCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onContact != null) ...[
+                const SizedBox(width: 8),
+                ElevatedButton(
+                  onPressed: onContact,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: ProfileColors.green,
+                    foregroundColor: ProfileColors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    'Contacter',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
             ],
           ),
         ],

@@ -160,27 +160,48 @@
 }
 
 .accountMenuButton {
-  max-width: 220px;
-  min-height: 42px;
-  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--layout-border);
-  border-radius: 6px;
+  border-radius: 50%;
   color: var(--layout-brown);
-  background: #ffffff;
+  background: var(--layout-beige);
   font: inherit;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 700;
   cursor: pointer;
   transition:
     background 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .accountMenuButton:hover {
   background: var(--layout-beige);
   border-color: var(--layout-brown);
+  box-shadow: 0 0 0 3px rgba(92, 74, 54, 0.08);
+}
+
+.accountMenuButton .accountAvatarImage {
+  width: 100%;
+  height: 100%;
+}
+
+.accountTriggerInitials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--layout-brown);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .accountEmail {
@@ -194,54 +215,138 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 30;
-  width: min(280px, calc(100vw - 32px));
-  padding: 18px;
+  width: min(310px, calc(100vw - 32px));
+  padding: 8px;
   border: 1px solid var(--layout-border);
   border-radius: 8px;
   background: #ffffff;
-  box-shadow: 0 8px 24px rgba(36, 36, 36, 0.08);
+  box-shadow: 0 12px 35px rgba(36, 36, 36, 0.1);
 }
 
-.accountDetail,
-.accountRole {
-  margin: 0 0 8px;
+.accountHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 12px;
+  min-width: 0;
+}
+
+.accountAvatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid var(--layout-border);
+  border-radius: 50%;
+  background: var(--layout-beige);
+  color: var(--layout-brown);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.accountAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.accountIdentity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.accountName {
+  overflow: hidden;
   color: var(--layout-text);
-  overflow-wrap: anywhere;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.accountRole {
-  margin-bottom: 14px;
+.accountSubtitle {
+  overflow: hidden;
+  color: var(--layout-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountDivider {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--layout-border);
+}
+
+.accountSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.accountMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--layout-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.accountMenuItem:hover {
+  background: var(--layout-beige);
+  color: var(--layout-brown-dark);
+}
+
+.accountMenuItemActive {
+  background: var(--layout-beige);
+  color: var(--layout-brown);
+  font-weight: 700;
+}
+
+.accountMenuIcon {
+  flex: none;
+  width: 17px;
+  height: 17px;
   color: var(--layout-muted);
 }
 
-.accountDropdown .navLink {
-  justify-content: flex-start;
-  width: 100%;
-  margin-bottom: 8px;
+.accountMenuItem:hover .accountMenuIcon,
+.accountMenuItemActive .accountMenuIcon {
+  color: var(--layout-brown);
 }
 
-.accountDropdown .navLink:hover {
-  background: var(--layout-beige);
+.accountLogoutItem {
+  color: var(--layout-text);
 }
 
-/* Déconnexion */
-
-.logoutButton {
-  width: 100%;
-  min-height: 42px;
-  padding: 10px 12px;
-  border: 1px solid var(--layout-brown);
-  border-radius: 5px;
-  color: #ffffff;
-  background: var(--layout-brown);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
+.accountLogoutItem:hover {
+  background: #fdf5f3;
+  color: #b44134;
 }
 
-.logoutButton:hover {
-  background: var(--layout-brown-dark);
+.accountLogoutItem:hover .accountMenuIcon {
+  color: #b44134;
 }
 
 .mobileMenuButton {
@@ -254,7 +359,7 @@
 .navLink:focus-visible,
 .actionLink:focus-visible,
 .accountMenuButton:focus-visible,
-.logoutButton:focus-visible,
+.accountMenuItem:focus-visible,
 .mobileMenuButton:focus-visible,
 .footer a:focus-visible {
   outline: 2px solid var(--layout-brown);
@@ -418,10 +523,6 @@
     justify-content: center;
   }
 
-  .accountMenuButton {
-    max-width: 120px;
-  }
-
   .footerColumns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
@@ -456,8 +557,9 @@
   }
 
   .accountMenuButton {
-    max-width: 92px;
-    padding: 8px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
 
   .footer {

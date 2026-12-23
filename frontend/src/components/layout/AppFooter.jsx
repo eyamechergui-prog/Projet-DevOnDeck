@@ -14,11 +14,13 @@ function AppFooter() {
       ? [
           { to: "/developer", label: "Espace développeur" },
           { to: "/developer/offres", label: "Offres disponibles" },
+          { to: "/developer/messages", label: "Mes messages" },
         ]
       : isOrganization
         ? [
             { to: "/organization", label: "Espace organisation" },
             { to: "/organization/offres", label: "Mes offres" },
+            { to: "/organization/messages", label: "Messages envoyés" },
             {
               to: "/organization/offres/ajouter",
               label: "Ajouter un poste",

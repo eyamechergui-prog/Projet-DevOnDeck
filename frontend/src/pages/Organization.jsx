@@ -45,6 +45,22 @@ function Organization() {
 
           <div className={styles.featureActions}>
             <Link
+              to="/organization/profil"
+              className={styles.featureLink}
+            >
+              <div>
+                <h3>Mon profil</h3>
+                <p>
+                  Consultez et mettez à jour les informations de votre
+                  organisation.
+                </p>
+              </div>
+              <span className={styles.arrow} aria-hidden="true">
+                →
+              </span>
+            </Link>
+
+            <Link
               to="/organization/offres"
               className={styles.featureLink}
             >
@@ -85,6 +101,21 @@ function Organization() {
                 <p>
                   Trouvez les développeurs possédant
                   les compétences recherchées.
+                </p>
+              </div>
+              <span className={styles.arrow} aria-hidden="true">
+                →
+              </span>
+            </Link>
+
+            <Link
+              to="/organization/messages"
+              className={styles.featureLink}
+            >
+              <div>
+                <h3>Messages envoyés</h3>
+                <p>
+                  Retrouvez les échanges avec les développeurs contactés.
                 </p>
               </div>
               <span className={styles.arrow} aria-hidden="true">
