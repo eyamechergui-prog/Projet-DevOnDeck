@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../config/developer_profile_colors.dart';
 import '../config/profile_colors.dart';
 import '../models/auth_session.dart';
 import '../providers/auth_provider.dart';
@@ -78,7 +79,11 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => Theme(
+        data: widget.session.isDeveloper
+            ? developerProfileTheme()
+            : Theme.of(dialogContext),
+        child: AlertDialog(
         title: const Text('Se déconnecter ?'),
         content: const Text(
           'Vous devrez vous reconnecter pour accéder à votre espace.',
@@ -93,6 +98,7 @@ class _HomeShellState extends State<HomeShell> {
             child: const Text('Se déconnecter'),
           ),
         ],
+        ),
       ),
     );
 
@@ -135,6 +141,11 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final isDeveloper = widget.session.isDeveloper;
 
+    // Marron pour le développeur ; l'espace Organisation reste inchangé.
+    final barColor = isDeveloper
+        ? DeveloperProfileColors.accent
+        : ProfileColors.green;
+
     return ChangeNotifierProvider.value(
       value: _messages,
       child: PopScope(
@@ -154,8 +165,13 @@ class _HomeShellState extends State<HomeShell> {
           backgroundColor: ProfileColors.white,
           elevation: 0,
           scrolledUnderElevation: 0,
-          shape: const Border(
-            bottom: BorderSide(color: ProfileColors.cardBorder),
+          surfaceTintColor: Colors.transparent,
+          shape: Border(
+            bottom: BorderSide(
+              color: isDeveloper
+                  ? DeveloperProfileColors.cardBorder
+                  : ProfileColors.cardBorder,
+            ),
           ),
           title: Text(
             widget.session.email,
@@ -177,7 +193,7 @@ class _HomeShellState extends State<HomeShell> {
               builder: (context, messages, _) => IconButton(
                 onPressed: _openMessages,
                 tooltip: isDeveloper ? 'Mes messages' : 'Messages envoyés',
-                color: ProfileColors.green,
+                color: barColor,
                 icon: Badge(
                   isLabelVisible: isDeveloper && messages.unreadCount > 0,
                   label: Text('${messages.unreadCount}'),
@@ -188,7 +204,7 @@ class _HomeShellState extends State<HomeShell> {
             IconButton(
               onPressed: _confirmLogout,
               icon: const Icon(Icons.logout),
-              color: ProfileColors.green,
+              color: barColor,
               tooltip: 'Se déconnecter',
             ),
           ],

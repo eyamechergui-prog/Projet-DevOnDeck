@@ -6,11 +6,13 @@ class ProfileStatusMessage extends StatelessWidget {
   const ProfileStatusMessage({
     required this.message,
     required this.isSuccess,
+    this.successColor = ProfileColors.green,
     super.key,
   });
 
   final String message;
   final bool isSuccess;
+  final Color successColor;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,7 @@ class ProfileStatusMessage extends StatelessWidget {
       child: Text(
         message,
         style: TextStyle(
-          color: isSuccess ? ProfileColors.green : ProfileColors.error,
+          color: isSuccess ? successColor : ProfileColors.error,
           fontSize: 15,
         ),
       ),
