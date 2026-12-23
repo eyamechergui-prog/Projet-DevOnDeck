@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../config/profile_colors.dart';
+import '../config/developer_profile_colors.dart';
 
 class ProfileFormField extends StatefulWidget {
   const ProfileFormField({
@@ -53,10 +53,10 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
     final hasError = widget.error != null && widget.error!.isNotEmpty;
     final isFocused = _focusNode.hasFocus;
     final borderColor = hasError
-        ? ProfileColors.error
+        ? DeveloperProfileColors.error
         : isFocused
-        ? ProfileColors.green
-        : ProfileColors.inputBorder;
+        ? DeveloperProfileColors.accent
+        : DeveloperProfileColors.inputBorder;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +64,7 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
         Text(
           widget.label,
           style: const TextStyle(
-            color: ProfileColors.inputLabel,
+            color: DeveloperProfileColors.inputLabel,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -73,14 +73,16 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
           duration: const Duration(milliseconds: 150),
           decoration: BoxDecoration(
             color: isFocused
-                ? ProfileColors.white
-                : ProfileColors.inputBackground,
+                ? DeveloperProfileColors.white
+                : DeveloperProfileColors.inputBackground,
             border: Border.all(color: borderColor),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(6),
             boxShadow: isFocused
                 ? [
                     BoxShadow(
-                      color: ProfileColors.green.withValues(alpha: 0.12),
+                      color: DeveloperProfileColors.accent.withValues(
+                        alpha: 0.12,
+                      ),
                       blurRadius: 0,
                       spreadRadius: 4,
                     ),
@@ -94,12 +96,13 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
             onSubmitted: widget.onSubmitted,
             maxLength: widget.maxLength,
             maxLengthEnforcement: MaxLengthEnforcement.enforced,
-            buildCounter: (
-              context, {
-              required currentLength,
-              required isFocused,
-              required maxLength,
-            }) => null,
+            buildCounter:
+                (
+                  context, {
+                  required currentLength,
+                  required isFocused,
+                  required maxLength,
+                }) => null,
             minLines: widget.multiline ? 5 : 1,
             maxLines: widget.multiline ? 5 : 1,
             keyboardType: widget.multiline
@@ -108,10 +111,12 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
             textAlignVertical: widget.multiline
                 ? TextAlignVertical.top
                 : TextAlignVertical.center,
-            style: const TextStyle(color: ProfileColors.text),
+            style: const TextStyle(color: DeveloperProfileColors.text),
             decoration: InputDecoration(
               hintText: widget.hintText,
-              hintStyle: const TextStyle(color: ProfileColors.inputHint),
+              hintStyle: const TextStyle(
+                color: DeveloperProfileColors.inputHint,
+              ),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
@@ -127,7 +132,10 @@ class _ProfileFormFieldState extends State<ProfileFormField> {
           const SizedBox(height: 4),
           Text(
             widget.error!,
-            style: const TextStyle(color: ProfileColors.error, fontSize: 13),
+            style: const TextStyle(
+              color: DeveloperProfileColors.error,
+              fontSize: 13,
+            ),
           ),
         ],
       ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/developer_profile_colors.dart';
 
 class ProfileActionButtons extends StatelessWidget {
   const ProfileActionButtons({
@@ -74,40 +74,25 @@ class _ActionButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? onPressed : null,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         child: Ink(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
           decoration: BoxDecoration(
-            color: primary ? null : ProfileColors.white,
-            gradient: primary
-                ? LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      ProfileColors.green.withValues(alpha: opacity),
-                      ProfileColors.greenEnd.withValues(alpha: opacity),
-                    ],
-                  )
-                : null,
+            color: primary
+                ? DeveloperProfileColors.accent.withValues(alpha: opacity)
+                : DeveloperProfileColors.white,
             border: primary
                 ? null
-                : Border.all(color: ProfileColors.inputBorder),
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: primary && enabled
-                ? [
-                    BoxShadow(
-                      color: ProfileColors.green.withValues(alpha: 0.16),
-                      blurRadius: 18,
-                      offset: const Offset(0, 8),
-                    ),
-                  ]
-                : null,
+                : Border.all(color: DeveloperProfileColors.inputBorder),
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: primary ? ProfileColors.white : ProfileColors.green,
+              color: primary
+                  ? DeveloperProfileColors.white
+                  : DeveloperProfileColors.accent,
               fontWeight: FontWeight.w700,
             ),
           ),
