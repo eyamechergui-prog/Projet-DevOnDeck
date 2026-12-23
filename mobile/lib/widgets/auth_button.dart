@@ -13,6 +13,7 @@ class AuthButton extends StatelessWidget {
     required this.isLoading,
     required this.onPressed,
     this.compact = false,
+    this.webStyle = false,
     super.key,
   });
 
@@ -21,11 +22,16 @@ class AuthButton extends StatelessWidget {
   final bool isLoading;
   final VoidCallback onPressed;
 
-  /// true : style des pages d'inscription (vert uni), false : style Login (dégradé).
+  /// Conservé pour les autres écrans qui utilisaient le style compact.
   final bool compact;
+
+  /// Style beige plat de Auth.css (bouton `.auth-submit`).
+  final bool webStyle;
 
   @override
   Widget build(BuildContext context) {
+    if (webStyle) return _buildWebButton();
+
     final radius = BorderRadius.circular(compact ? 8 : 14);
 
     return Opacity(
@@ -83,6 +89,59 @@ class AuthButton extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWebButton() {
+    return Opacity(
+      opacity: isLoading ? 0.6 : 1,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: isLoading ? null : onPressed,
+          borderRadius: BorderRadius.circular(6),
+          child: Ink(
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            decoration: BoxDecoration(
+              color: AuthColors.bgBeigeStrong,
+              border: Border.all(color: AuthColors.primaryBorder),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (isLoading) ...[
+                    const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.2,
+                        color: AuthColors.primaryText,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                  Flexible(
+                    child: Text(
+                      isLoading ? loadingLabel : label,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AuthColors.primaryText,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
