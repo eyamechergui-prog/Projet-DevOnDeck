@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/developer_profile_colors.dart';
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard({
@@ -20,16 +20,9 @@ class ProfileCard extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: ProfileColors.white,
-        border: Border.all(color: ProfileColors.cardBorder),
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF134A33).withValues(alpha: 0.08),
-            blurRadius: 35,
-            offset: const Offset(0, 12),
-          ),
-        ],
+        color: DeveloperProfileColors.white,
+        border: Border.all(color: DeveloperProfileColors.cardBorder),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,12 +30,13 @@ class ProfileCard extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: ProfileColors.heading,
-              fontSize: 23,
+              color: DeveloperProfileColors.heading,
+              fontSize: 20,
+              letterSpacing: -0.3,
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
           child,
         ],
       ),

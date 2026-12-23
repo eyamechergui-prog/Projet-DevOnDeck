@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/languages.dart';
+import '../config/developer_profile_colors.dart';
 import '../config/profile_colors.dart';
 import '../config/skills.dart';
 import '../models/developer_profile.dart';
@@ -227,57 +228,64 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ProfileColors.pageBackground,
-      body: SafeArea(
-        child: Consumer<ProfileProvider>(
-          builder: (context, provider, _) {
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                final contentWidth = constraints.maxWidth < 860
-                    ? constraints.maxWidth
-                    : 860.0;
-                final isWide = contentWidth >= 640;
-                final cardPadding = EdgeInsets.all(isWide ? 32 : 20);
+    return Theme(
+      data: developerProfileTheme(),
+      child: Scaffold(
+        backgroundColor: DeveloperProfileColors.pageBackground,
+        body: SafeArea(
+          child: Consumer<ProfileProvider>(
+            builder: (context, provider, _) {
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  final contentWidth = constraints.maxWidth < 860
+                      ? constraints.maxWidth
+                      : 860.0;
+                  final isWide = contentWidth >= 640;
+                  final cardPadding = EdgeInsets.all(isWide ? 32 : 20);
 
-                return Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 860),
-                    child: SizedBox(
-                      width: contentWidth,
-                      child: ListView(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isWide ? 24 : 16,
-                          vertical: isWide ? 40 : 24,
-                        ),
-                        children: [
-                          _buildHeader(cardPadding),
-                          const SizedBox(height: 24),
-                          if (provider.isLoading)
-                            const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 20),
-                              child: Center(
-                                child: Text(
-                                  'Chargement du profil...',
-                                  style: TextStyle(color: ProfileColors.muted),
+                  return Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 860),
+                      child: SizedBox(
+                        width: contentWidth,
+                        child: ListView(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isWide ? 24 : 16,
+                            vertical: isWide ? 40 : 24,
+                          ),
+                          children: [
+                            _buildHeader(cardPadding),
+                            const SizedBox(height: 16),
+                            if (provider.isLoading)
+                              const Padding(
+                                padding: EdgeInsets.symmetric(vertical: 20),
+                                child: Center(
+                                  child: Text(
+                                    'Chargement du profil...',
+                                    style: TextStyle(
+                                      color: DeveloperProfileColors.muted,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            )
-                          else if (provider.loadError != null)
-                            ProfileStatusMessage(
-                              message: provider.loadError!,
-                              isSuccess: false,
-                            )
-                          else
-                            _buildForm(provider, isWide, cardPadding),
-                        ],
+                              )
+                            else if (provider.loadError != null)
+                              ProfileStatusMessage(
+                                successColor: DeveloperProfileColors.accent,
+                                errorColor: ProfileColors.error,
+                                message: provider.loadError!,
+                                isSuccess: false,
+                              )
+                            else
+                              _buildForm(provider, isWide, cardPadding),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
-            );
-          },
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -288,42 +296,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: ProfileColors.white,
-        border: Border.all(color: ProfileColors.cardBorder),
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF134A33).withValues(alpha: 0.08),
-            blurRadius: 35,
-            offset: const Offset(0, 12),
-          ),
-        ],
+        color: DeveloperProfileColors.beige,
+        border: Border.all(color: DeveloperProfileColors.cardBorder),
+        borderRadius: BorderRadius.circular(8),
       ),
-      child: Column(
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'DevOnDeck',
             style: TextStyle(
-              color: ProfileColors.green,
+              color: DeveloperProfileColors.text,
               fontWeight: FontWeight.w800,
-              letterSpacing: 1,
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
+          SizedBox(height: 12),
+          Text(
             'Mon profil développeur',
-            textAlign: TextAlign.center,
             style: TextStyle(
-              color: ProfileColors.heading,
-              fontSize: 30,
+              color: DeveloperProfileColors.heading,
+              fontSize: 28,
+              height: 1.15,
+              letterSpacing: -0.8,
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
+          SizedBox(height: 10),
+          Text(
             'Mettez à jour vos informations et votre expertise.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: ProfileColors.muted, height: 1.6),
+            style: TextStyle(color: DeveloperProfileColors.muted, height: 1.5),
           ),
         ],
       ),
@@ -380,7 +381,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         ProfileCard(
           title: 'Biographie',
           padding: cardPadding,
@@ -400,15 +401,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 alignment: Alignment.centerRight,
                 child: Text(
                   '${_bioController.text.length} / $bioMaxLength',
-                  style: const TextStyle(color: ProfileColors.muted),
+                  style: const TextStyle(color: DeveloperProfileColors.muted),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         _buildLanguagesCard(provider, isWide, cardPadding),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         _buildSkillsCard(cardPadding),
         const SizedBox(height: 24),
         ProfileActionButtons(
@@ -420,6 +421,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         if (provider.message case final message?)
           ProfileStatusMessage(
+            successColor: DeveloperProfileColors.accent,
+            errorColor: ProfileColors.error,
             message: message,
             isSuccess: provider.messageIsSuccess == true,
           ),
@@ -444,7 +447,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             alignment: Alignment.centerRight,
             child: Text(
               '${_selectedLanguages.length} / $maxMainLanguages sélectionnés',
-              style: const TextStyle(color: ProfileColors.muted),
+              style: const TextStyle(color: DeveloperProfileColors.muted),
             ),
           ),
           const SizedBox(height: 12),
@@ -465,6 +468,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _buildLanguagesSaveButton(provider, isWide),
           if (_languagesMessage case final message?)
             ProfileStatusMessage(
+              successColor: DeveloperProfileColors.accent,
+              errorColor: ProfileColors.error,
               message: message,
               isSuccess: _languagesMessageIsSuccess,
             ),
@@ -484,28 +489,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           color: Colors.transparent,
           child: InkWell(
             onTap: _isSavingLanguages ? null : () => _saveLanguages(provider),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(6),
             child: Ink(
               padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    ProfileColors.green.withValues(alpha: opacity),
-                    ProfileColors.greenEnd.withValues(alpha: opacity),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: _isSavingLanguages
-                    ? null
-                    : [
-                        BoxShadow(
-                          color: ProfileColors.green.withValues(alpha: 0.16),
-                          blurRadius: 18,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
+                color: DeveloperProfileColors.accent.withValues(alpha: opacity),
+                borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
                 _isSavingLanguages
@@ -513,7 +502,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     : 'Enregistrer la sélection',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: ProfileColors.white,
+                  color: DeveloperProfileColors.white,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -533,14 +522,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
       onPressed: isDisabled ? null : () => _toggleLanguage(language),
       style: OutlinedButton.styleFrom(
         backgroundColor: isSelected
-            ? ProfileColors.languageSelectedBackground
-            : ProfileColors.languageBackground,
-        foregroundColor: isSelected ? ProfileColors.green : ProfileColors.text,
+            ? DeveloperProfileColors.languageSelectedBackground
+            : DeveloperProfileColors.languageBackground,
+        foregroundColor: isSelected
+            ? DeveloperProfileColors.accent
+            : DeveloperProfileColors.text,
         side: BorderSide(
-          color: isSelected ? ProfileColors.green : ProfileColors.inputBorder,
+          color: isSelected
+              ? DeveloperProfileColors.accent
+              : DeveloperProfileColors.inputBorder,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-        shape: const StadiumBorder(),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
       child: Text(language),
@@ -556,7 +549,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: _isLoadingSkills
           ? const Text(
               'Chargement...',
-              style: TextStyle(color: ProfileColors.muted),
+              style: TextStyle(color: DeveloperProfileColors.muted),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -579,7 +572,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const Text(
                   'Suggestions',
                   style: TextStyle(
-                    color: ProfileColors.inputLabel,
+                    color: DeveloperProfileColors.inputLabel,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -592,12 +585,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ActionChip(
                         label: Text(skill),
                         onPressed: () => _addSkill(value: skill),
-                        backgroundColor: ProfileColors.inputBackground,
+                        backgroundColor: DeveloperProfileColors.inputBackground,
                         side: const BorderSide(
-                          color: ProfileColors.inputBorder,
+                          color: DeveloperProfileColors.inputBorder,
                         ),
-                        shape: const StadiumBorder(),
-                        labelStyle: const TextStyle(color: ProfileColors.text),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        labelStyle: const TextStyle(
+                          color: DeveloperProfileColors.text,
+                        ),
                       ),
                   ],
                 ),
@@ -607,7 +604,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Text(
                       'Aucune compétence ajoutée',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: ProfileColors.muted),
+                      style: TextStyle(color: DeveloperProfileColors.muted),
                     ),
                   )
                 else ...[
@@ -623,17 +620,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           deleteIcon: const Text(
                             '×',
                             style: TextStyle(
-                              color: ProfileColors.green,
+                              color: DeveloperProfileColors.accent,
                               fontSize: 18,
                             ),
                           ),
-                          backgroundColor: ProfileColors.skillBackground,
+                          backgroundColor:
+                              DeveloperProfileColors.skillBackground,
                           side: const BorderSide(
-                            color: ProfileColors.skillBorder,
+                            color: DeveloperProfileColors.skillBorder,
                           ),
-                          shape: const StadiumBorder(),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
                           labelStyle: const TextStyle(
-                            color: ProfileColors.text,
+                            color: DeveloperProfileColors.text,
                             fontWeight: FontWeight.w600,
                           ),
                           visualDensity: VisualDensity.compact,
@@ -649,6 +649,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 if (_skillsMessage case final message?)
                   ProfileStatusMessage(
+                    successColor: DeveloperProfileColors.accent,
+                    errorColor: ProfileColors.error,
                     message: message,
                     isSuccess: _skillsMessageIsSuccess,
                   ),
@@ -668,26 +670,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
       color: Colors.transparent,
       child: InkWell(
         onTap: isDisabled ? null : onPressed,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         child: Ink(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                ProfileColors.green.withValues(alpha: opacity),
-                ProfileColors.greenEnd.withValues(alpha: opacity),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(14),
+            color: DeveloperProfileColors.accent.withValues(alpha: opacity),
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
             label,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: ProfileColors.white,
+              color: DeveloperProfileColors.white,
               fontWeight: FontWeight.w700,
             ),
           ),

@@ -1,66 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 .container {
-  min-height: 100vh;
-  padding: 40px;
-  background: #f4f8f5;
-  font-family: Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background: #ffffff;
+  color: #1a1816;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.card {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 35px;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+.intro,
+.actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 64px 58px;
+}
+
+.intro {
+  background: #f5f1e9;
+  border-right: 1px solid #e0d8cc;
 }
 
 .title {
-  color: #16834a;
-  font-size: 28px;
-  margin-bottom: 12px;
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
 .info {
-  color: #555555;
-  margin: 10px 0;
+  margin: 0 0 8px;
+  color: #6b6259;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.actions {
+  align-items: center;
+}
+
+.navigation,
+.logoutButton {
+  width: 100%;
+  max-width: 460px;
 }
 
 .navigation {
   display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 25px;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.navigationButton {
-  display: inline-block;
-  padding: 12px 22px;
-  border: 2px solid #16834a;
-  border-radius: 8px;
+.navigationButton,
+.logoutButton {
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid #e0d8cc;
+  border-radius: 6px;
   background: #ffffff;
-  color: #16834a;
-  font-size: 15px;
-  font-weight: bold;
+  color: #1a1816;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
   text-decoration: none;
-  transition: 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.navigationButton:hover {
-  background: #16834a;
+.navigationButton:hover,
+.logoutButton:hover {
+  border-color: #5c4a36;
+  background: #faf7f2;
+}
+
+.navigationButton:first-child {
+  border-color: #5c4a36;
+  background: #5c4a36;
   color: #ffffff;
 }
 
-.logoutButton {
-  margin-top: 25px;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 8px;
-  background: #16834a;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
+.navigationButton:first-child:hover {
+  background: #473929;
 }
 
-.logoutButton:hover {
-  background: #116b3b;
+.logoutButton {
+  margin-top: 32px;
+  color: #5c4a36;
+}
+
+.navigationButton:focus-visible,
+.logoutButton:focus-visible {
+  outline: 2px solid #5c4a36;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro,
+  .actions {
+    padding: 36px 20px;
+  }
+
+  .intro {
+    border-right: 0;
+    border-bottom: 1px solid #e0d8cc;
+  }
 }

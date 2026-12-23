@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/auth_colors.dart';
+import '../config/developer_profile_colors.dart';
 import '../config/profile_colors.dart';
 import '../models/auth_session.dart';
 import '../models/organization_profile.dart';
@@ -155,7 +156,11 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => Theme(
+        data: widget.session.isDeveloper
+            ? developerProfileTheme()
+            : Theme.of(dialogContext),
+        child: AlertDialog(
         title: const Text('Se déconnecter ?'),
         content: const Text(
           'Vous devrez vous reconnecter pour accéder à votre espace.',
@@ -170,6 +175,7 @@ class _HomeShellState extends State<HomeShell> {
             child: const Text('Se déconnecter'),
           ),
         ],
+        ),
       ),
     );
 
@@ -241,13 +247,13 @@ class _HomeShellState extends State<HomeShell> {
         ? AuthColors.bgWhite
         : AuthColors.webHomeBackground;
     final appBarBorderColor = isDeveloper
-        ? ProfileColors.cardBorder
+        ? DeveloperProfileColors.cardBorder
         : AuthColors.webHomeLine;
     final appBarTitleColor = isDeveloper
-        ? ProfileColors.muted
+        ? DeveloperProfileColors.muted
         : AuthColors.webHomeMuted;
     final appBarIconColor = isDeveloper
-        ? ProfileColors.green
+        ? DeveloperProfileColors.accent
         : AuthColors.webHomeBrown;
 
     return ChangeNotifierProvider.value(

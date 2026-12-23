@@ -11,18 +11,8 @@ function DeveloperProfilePage() {
 
   return (
     <main className="profile-page">
-      <div style={{ marginBottom: "16px" }}>
-        <Link
-          to="/developer"
-          style={{
-            color: "#16834a",
-            textDecoration: "none",
-            fontWeight: "600",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px"
-          }}
-        >
+      <div className="profile-back">
+        <Link to="/developer">
           ← Retour à l'espace développeur
         </Link>
       </div>
@@ -33,10 +23,6 @@ function DeveloperProfilePage() {
         <p>Mettez à jour vos informations et votre expertise.</p>
       </header>
 
-      {isLoading && (
-        <p className="page-message">Chargement du profil...</p>
-      )}
-
       {error && (
         <StatusMessage
           type="error"
@@ -44,17 +30,25 @@ function DeveloperProfilePage() {
         />
       )}
 
-      {!isLoading && (
-        <>
-          <PersonalInfoForm initialData={profile ?? {}} />
-          <LanguageSelector initialLanguages={profile?.languages ?? []} />
-        </>
-      )}
+      <div className="profile-layout">
+        <div className="profile-column">
+          {isLoading && (
+            <p className="page-message">Chargement du profil...</p>
+          )}
 
-      <section className="profile-skills-section">
-        <h2>Frameworks et bibliothèques</h2>
-        <FrameworksSkills />
-      </section>
+          {!isLoading && (
+            <>
+              <PersonalInfoForm initialData={profile ?? {}} />
+              <LanguageSelector initialLanguages={profile?.languages ?? []} />
+            </>
+          )}
+        </div>
+
+        <section className="profile-skills-section">
+          <h2>Frameworks et bibliothèques</h2>
+          <FrameworksSkills />
+        </section>
+      </div>
     </main>
   );
 }

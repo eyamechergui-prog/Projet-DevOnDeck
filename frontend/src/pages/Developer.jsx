@@ -18,7 +18,7 @@ function Developer() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.card}>
+      <div className={styles.intro}>
         <h1 className={styles.title}>Espace Développeur</h1>
 
         <p className={styles.info}>
@@ -33,6 +33,9 @@ function Developer() {
           Rôle : {user?.role}
         </p>
 
+      </div>
+
+      <div className={styles.actions}>
         <div className={styles.navigation}>
           <Link to="/profile" className={styles.navigationButton}>
             Mon profil
