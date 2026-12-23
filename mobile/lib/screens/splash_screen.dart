@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../config/auth_colors.dart';
-import '../config/profile_colors.dart';
 import '../widgets/devondeck_brand.dart';
 
 /// Affiché une fraction de seconde au lancement, pendant la vérification
@@ -12,14 +11,14 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      backgroundColor: AuthColors.loginBackground,
+      backgroundColor: AuthColors.bgBeige,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             DevOnDeckBrand(),
             SizedBox(height: 28),
-            CircularProgressIndicator(color: ProfileColors.green),
+            CircularProgressIndicator(color: AuthColors.accent),
           ],
         ),
       ),
