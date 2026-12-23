@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 import styles from "./Home.module.css";
 
 // Routes réelles de l'application (voir App.jsx)
@@ -66,19 +65,10 @@ const IconCode = () => (
 
 /* ---------- Page ---------- */
 function Home() {
-  const { user } = useAuth();
+
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Un utilisateur déjà connecté va directement à son espace
-  if (user) {
-    return (
-      <Navigate
-        to={user.role === "DEVELOPPEUR" ? "/developer" : "/organization"}
-        replace
-      />
-    );
-  }
-
+ 
   const closeMenu = () => setMenuOpen(false);
 
   return (
