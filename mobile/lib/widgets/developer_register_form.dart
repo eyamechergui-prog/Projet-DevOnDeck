@@ -416,7 +416,7 @@ class _DeveloperRegisterFormState extends State<DeveloperRegisterForm> {
           label: 'Créer mon compte développeur',
           loadingLabel: 'Création du compte développeur...',
           isLoading: widget.isLoading,
-          compact: true,
+          webStyle: true,
           onPressed: _submit,
         ),
       ],
@@ -450,14 +450,19 @@ class _DeveloperRegisterFormState extends State<DeveloperRegisterForm> {
               child: OutlinedButton(
                 onPressed: enabled ? _addSkills : null,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AuthColors.registerGreen,
-                  backgroundColor: AuthColors.chipBackground,
-                  side: const BorderSide(color: AuthColors.registerGreen),
+                  foregroundColor: AuthColors.textMain,
+                  backgroundColor: AuthColors.bgWhite,
+                  disabledForegroundColor: AuthColors.textMuted,
+                  side: const BorderSide(color: AuthColors.border),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
-                child: const Text('Ajouter'),
+                child: const Text(
+                  'Ajouter',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
               ),
             ),
           ],
@@ -475,15 +480,18 @@ class _DeveloperRegisterFormState extends State<DeveloperRegisterForm> {
                     onDeleted: enabled
                         ? () => setState(() => _skills.remove(skill))
                         : null,
-                    backgroundColor: AuthColors.chipBackground,
-                    side: const BorderSide(color: AuthColors.chipBorder),
+                    backgroundColor: AuthColors.bgBeigeSubtle,
+                    side: const BorderSide(color: AuthColors.border),
                     labelStyle: const TextStyle(
-                      color: AuthColors.chipText,
+                      color: AuthColors.textMain,
                       fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                     ),
-                    deleteIconColor: AuthColors.chipText,
-                    shape: const StadiumBorder(),
+                    deleteIconColor: AuthColors.textMuted,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    visualDensity: VisualDensity.compact,
                   ),
               ],
             ),
