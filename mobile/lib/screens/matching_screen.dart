@@ -7,13 +7,11 @@ import '../widgets/matching_card.dart';
 class MatchingScreen extends StatefulWidget {
   final int offreId;
   final String titreOffre;
-  final String token;
 
   const MatchingScreen({
     super.key,
     required this.offreId,
     required this.titreOffre,
-    required this.token,
   });
 
   @override
@@ -28,18 +26,12 @@ class _MatchingScreenState extends State<MatchingScreen> {
   @override
   void initState() {
     super.initState();
-    _matchingFuture = _matchingService.getMatching(
-      widget.offreId,
-      widget.token,
-    );
+    _matchingFuture = _matchingService.getMatching(widget.offreId);
   }
 
   void _refreshMatching() {
     setState(() {
-      _matchingFuture = _matchingService.getMatching(
-        widget.offreId,
-        widget.token,
-      );
+      _matchingFuture = _matchingService.getMatching(widget.offreId);
     });
   }
 

@@ -2,13 +2,22 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../config/api_config.dart';
+import '../config/token_storage.dart';
 import '../models/matching_result.dart';
 
 class MatchingService {
-  static const String baseUrl = 'http://10.0.2.2:8080/api/organisation/offres';
+  static const String _path = '/api/organisation/offres';
 
-  Future<List<MatchingResult>> getMatching(int offreId, String token) async {
-    final url = Uri.parse('$baseUrl/$offreId/matching');
+  Future<List<MatchingResult>> getMatching(int offreId) async {
+    final token = TokenStorage.readToken();
+    if (token.isEmpty) {
+      throw Exception(TokenStorage.missingTokenMessage);
+    }
+
+    final url = Uri.parse(
+      '${ApiConfig.baseUrl}$_path/$offreId/matching',
+    );
 
     final response = await http
         .get(
@@ -29,6 +38,7 @@ class MatchingService {
     }
 
     if (response.statusCode == 401) {
+      TokenStorage.handleUnauthorized();
       throw Exception('Session expirée. Veuillez vous reconnecter.');
     }
 

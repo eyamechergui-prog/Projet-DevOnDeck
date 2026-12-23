@@ -1,0 +1,577 @@
+/* Charte graphique commune DevOnDeck */
+
+.layout {
+  --layout-beige: #f3f0e7;
+  --layout-brown: #594936;
+  --layout-brown-dark: #453828;
+  --layout-text: #242424;
+  --layout-muted: #737373;
+  --layout-border: #e2ded6;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--layout-text);
+  background: #ffffff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.layout .main > * {
+  min-height: 0;
+  flex: 1 0 auto;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: none;
+  border-bottom: 1px solid var(--layout-border);
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(36, 36, 36, 0.04);
+}
+
+.headerInner,
+.footerInner {
+  width: min(100% - 48px, 1200px);
+  margin: 0 auto;
+}
+
+.headerInner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Logo */
+
+.brand,
+.footerLogo {
+  color: var(--layout-text);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand {
+  flex: none;
+  font-size: 1.75rem;
+  letter-spacing: -1px;
+}
+
+.brand:hover,
+.footerLogo:hover {
+  color: var(--layout-brown);
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.navLink,
+.actionLink {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 5px;
+  color: var(--layout-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.navLink:hover,
+.navLink.activeLink {
+  color: var(--layout-brown);
+}
+
+.navLink.activeLink {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.actionLink {
+  padding: 10px 16px;
+}
+
+/* Bouton Connexion */
+
+.outlinedButton {
+  border: 1px solid var(--layout-brown);
+  color: var(--layout-brown);
+  background: #ffffff;
+}
+
+.outlinedButton:hover {
+  background: var(--layout-beige);
+}
+
+/* Bouton Créer un compte */
+
+.filledButton {
+  border: 1px solid transparent;
+  color: #ffffff;
+  background: var(--layout-brown);
+}
+
+.filledButton:hover {
+  background: var(--layout-brown-dark);
+}
+
+.activeAction {
+  outline: 2px solid var(--layout-brown);
+  outline-offset: 2px;
+}
+
+/* =========================
+   MENU DU COMPTE
+   ========================= */
+
+.accountMenu {
+  position: relative;
+  flex: none;
+}
+
+.accountMenuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--layout-border);
+  border-radius: 50%;
+  color: var(--layout-brown);
+  background: var(--layout-beige);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.accountMenuButton:hover {
+  background: var(--layout-beige);
+  border-color: var(--layout-brown);
+  box-shadow: 0 0 0 3px rgba(92, 74, 54, 0.08);
+}
+
+.accountMenuButton .accountAvatarImage {
+  width: 100%;
+  height: 100%;
+}
+
+.accountTriggerInitials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--layout-brown);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.accountEmail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.accountDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(310px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--layout-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(36, 36, 36, 0.1);
+}
+
+.accountHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 12px;
+  min-width: 0;
+}
+
+.accountAvatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid var(--layout-border);
+  border-radius: 50%;
+  background: var(--layout-beige);
+  color: var(--layout-brown);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.accountAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.accountIdentity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.accountName {
+  overflow: hidden;
+  color: var(--layout-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountSubtitle {
+  overflow: hidden;
+  color: var(--layout-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountDivider {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--layout-border);
+}
+
+.accountSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.accountMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--layout-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.accountMenuItem:hover {
+  background: var(--layout-beige);
+  color: var(--layout-brown-dark);
+}
+
+.accountMenuItemActive {
+  background: var(--layout-beige);
+  color: var(--layout-brown);
+  font-weight: 700;
+}
+
+.accountMenuIcon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--layout-muted);
+}
+
+.accountMenuItem:hover .accountMenuIcon,
+.accountMenuItemActive .accountMenuIcon {
+  color: var(--layout-brown);
+}
+
+.accountLogoutItem {
+  color: var(--layout-text);
+}
+
+.accountLogoutItem:hover {
+  background: #fdf5f3;
+  color: #b44134;
+}
+
+.accountLogoutItem:hover .accountMenuIcon {
+  color: #b44134;
+}
+
+.mobileMenuButton {
+  display: none;
+}
+
+/* Accessibilité */
+
+.brand:focus-visible,
+.navLink:focus-visible,
+.actionLink:focus-visible,
+.accountMenuButton:focus-visible,
+.accountMenuItem:focus-visible,
+.mobileMenuButton:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid var(--layout-brown);
+  outline-offset: 3px;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+  flex: none;
+  margin-top: auto;
+  padding: 36px 0 16px;
+  border-top: 1px solid var(--layout-border);
+  background: #ede9df;
+}
+
+.footerColumns {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  padding-bottom: 30px;
+}
+
+/* Logo du footer */
+
+.footerLogo {
+  display: inline-block;
+  font-size: 1.5rem;
+  letter-spacing: -1px;
+}
+
+.footerTagline,
+.footerDescription {
+  margin: 8px 0 0;
+  color: #6d665c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footerDescription {
+  max-width: 320px;
+}
+
+/* Titres des colonnes */
+
+.footerHeading {
+  margin: 0 0 12px;
+  color: var(--layout-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Liens du footer */
+
+.footerLinks {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLinks a {
+  color: var(--layout-brown);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerLinks a:hover {
+  color: var(--layout-brown-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Copyright */
+
+.copyright {
+  padding-top: 16px;
+  border-top: 1px solid #d5cfc3;
+  color: #6d665c;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* =========================
+   RESPONSIVE TABLETTE
+   ========================= */
+
+@media (max-width: 800px) {
+  .headerInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    font-size: 1.5rem;
+  }
+
+  .mobileMenuButton {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--layout-border);
+    border-radius: 6px;
+    color: var(--layout-brown);
+    background: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobileMenuButton:hover {
+    background: var(--layout-beige);
+  }
+
+  .menuIcon {
+    display: grid;
+    gap: 4px;
+  }
+
+  .menuIcon span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--layout-brown);
+  }
+
+  .navigation {
+    display: none;
+    grid-column: 1 / -1;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--layout-border);
+  }
+
+  .navigationOpen {
+    display: flex;
+  }
+
+  .navLink,
+  .actionLink {
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+
+  .actionLink {
+    justify-content: center;
+  }
+
+  .footerColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+   ========================= */
+
+@media (max-width: 480px) {
+  .headerInner,
+  .footerInner {
+    width: calc(100% - 32px);
+  }
+
+  .headerInner {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .mobileMenuButton {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .accountMenuButton {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .footer {
+    padding-top: 28px;
+  }
+
+  .footerColumns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footerBrand {
+    grid-column: auto;
+  }
+}

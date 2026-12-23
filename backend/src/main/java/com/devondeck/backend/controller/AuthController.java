@@ -1,19 +1,23 @@
 package com.devondeck.backend.controller;
 
+import com.devondeck.backend.dto.DeveloperRegisterRequest;
 import com.devondeck.backend.dto.LoginRequest;
 import com.devondeck.backend.dto.LoginResponse;
+import com.devondeck.backend.dto.OrganizationRegisterRequest;
 import com.devondeck.backend.dto.RegisterRequest;
 import com.devondeck.backend.service.AuthService;
 
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Map;
@@ -40,6 +44,24 @@ public class AuthController {
                         "message",
                         "Inscription réussie avec succès !"
                 ));
+    }
+
+    @PostMapping(value = "/register/organization", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> registerOrganization(
+            @Valid @ModelAttribute OrganizationRegisterRequest request) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(authService.registerOrganization(request));
+    }
+
+    @PostMapping(value = "/register/developer", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> registerDeveloper(
+            @Valid @ModelAttribute DeveloperRegisterRequest request) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(authService.registerDeveloper(request));
     }
 
     @PostMapping("/login")
@@ -85,6 +107,18 @@ public class AuthController {
                 .body(Map.of(
                         "message",
                         errorMessage
+                ));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<?> handleMaxUploadSizeException(
+            MaxUploadSizeExceededException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of(
+                        "message",
+                        "Un des fichiers dépasse la taille maximale autorisée (10 Mo)."
                 ));
     }
 
