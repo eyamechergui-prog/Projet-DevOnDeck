@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 import '../services/offre_service.dart';
 import '../widgets/auth_button.dart';
 import '../widgets/profile_status_message.dart';
@@ -79,10 +79,11 @@ class _AjouterOffreScreenState extends State<AjouterOffreScreen> {
     String hint, {
     int lignes = 1,
   }) {
-    OutlineInputBorder bordure(Color couleur) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide(color: couleur),
-    );
+    OutlineInputBorder bordure(Color couleur, {double width = 1}) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6),
+          borderSide: BorderSide(color: couleur, width: width),
+        );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +95,7 @@ class _AjouterOffreScreenState extends State<AjouterOffreScreen> {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: ProfileColors.inputLabel,
+              color: AuthColors.webHomeInk,
             ),
           ),
         ),
@@ -104,16 +105,16 @@ class _AjouterOffreScreenState extends State<AjouterOffreScreen> {
           maxLines: lignes,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: const TextStyle(color: ProfileColors.inputHint),
+            hintStyle: const TextStyle(color: AuthColors.webHomeMuted),
             filled: true,
-            fillColor: ProfileColors.inputBackground,
+            fillColor: AuthColors.webHomeWhite,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 12,
             ),
-            border: bordure(ProfileColors.inputBorder),
-            enabledBorder: bordure(ProfileColors.inputBorder),
-            focusedBorder: bordure(ProfileColors.green),
+            border: bordure(AuthColors.webHomeLine),
+            enabledBorder: bordure(AuthColors.webHomeLine),
+            focusedBorder: bordure(AuthColors.webHomeBrown, width: 1.5),
           ),
         ),
       ],
@@ -123,18 +124,18 @@ class _AjouterOffreScreenState extends State<AjouterOffreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.pageBackground,
+      backgroundColor: AuthColors.webHomeBackground,
       // Même style d'en-tête que HomeShell (fond blanc, trait en bas)
       appBar: AppBar(
-        backgroundColor: ProfileColors.white,
+        backgroundColor: AuthColors.bgWhite,
         elevation: 0,
         scrolledUnderElevation: 0,
-        foregroundColor: ProfileColors.green,
-        shape: const Border(bottom: BorderSide(color: ProfileColors.cardBorder)),
+        foregroundColor: AuthColors.webHomeBrown,
+        shape: const Border(bottom: BorderSide(color: AuthColors.webHomeLine)),
         title: const Text(
           'Ajouter un poste',
           style: TextStyle(
-            color: ProfileColors.heading,
+            color: AuthColors.webHomeInk,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -149,14 +150,14 @@ class _AjouterOffreScreenState extends State<AjouterOffreScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: ProfileColors.white,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: ProfileColors.cardBorder),
+                  color: AuthColors.webHomeWhite,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AuthColors.webHomeLine),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF134A33).withValues(alpha: 0.08),
-                      blurRadius: 35,
-                      offset: const Offset(0, 12),
+                      color: const Color(0xFF1A1A1A).withValues(alpha: 0.04),
+                      blurRadius: 18,
+                      offset: const Offset(0, 6),
                     ),
                   ],
                 ),
@@ -187,6 +188,7 @@ class _AjouterOffreScreenState extends State<AjouterOffreScreen> {
                       label: 'Ajouter le poste',
                       loadingLabel: 'Envoi en cours...',
                       isLoading: _chargement,
+                      webStyle: true,
                       onPressed: _ajouterOffre,
                     ),
                   ],

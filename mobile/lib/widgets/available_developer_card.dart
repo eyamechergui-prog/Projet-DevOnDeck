@@ -1,7 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import '../config/profile_colors.dart';
+import '../config/auth_colors.dart';
 import '../models/available_developer.dart';
 
 class AvailableDeveloperCard extends StatelessWidget {
@@ -26,14 +26,14 @@ class AvailableDeveloperCard extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: ProfileColors.white,
-        border: Border.all(color: ProfileColors.cardBorder),
-        borderRadius: BorderRadius.circular(22),
+        color: AuthColors.webHomeWhite,
+        border: Border.all(color: AuthColors.webHomeLine),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF134A33).withValues(alpha: 0.08),
-            blurRadius: 30,
-            offset: const Offset(0, 10),
+            color: const Color(0xFF1A1A1A).withValues(alpha: 0.04),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -45,11 +45,11 @@ class AvailableDeveloperCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 23,
-                backgroundColor: ProfileColors.green,
+                backgroundColor: AuthColors.webHomeBrown,
                 child: Text(
                   developer.initials,
                   style: const TextStyle(
-                    color: ProfileColors.white,
+                    color: Colors.white,
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
@@ -63,9 +63,10 @@ class AvailableDeveloperCard extends StatelessWidget {
                     Text(
                       developer.fullName,
                       style: const TextStyle(
-                        color: ProfileColors.heading,
+                        color: AuthColors.webHomeInk,
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
+                        letterSpacing: -0.2,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -74,7 +75,7 @@ class AvailableDeveloperCard extends StatelessWidget {
                           ? developer.title
                           : 'Développeur',
                       style: const TextStyle(
-                        color: ProfileColors.muted,
+                        color: AuthColors.webHomeMuted,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -90,13 +91,14 @@ class AvailableDeveloperCard extends StatelessWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
-                    borderRadius: BorderRadius.circular(999),
+                    color: AuthColors.webHomeCream,
+                    border: Border.all(color: AuthColors.webHomeLine),
+                    borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
                     developer.availability,
                     style: const TextStyle(
-                      color: Color(0xFF15803D),
+                      color: AuthColors.webHomeBrown,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -135,7 +137,7 @@ class AvailableDeveloperCard extends StatelessWidget {
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: ProfileColors.text,
+                color: AuthColors.webHomeMuted,
                 fontSize: 14,
                 height: 1.45,
               ),
@@ -145,7 +147,7 @@ class AvailableDeveloperCard extends StatelessWidget {
           const Text(
             'Compétences :',
             style: TextStyle(
-              color: ProfileColors.inputLabel,
+              color: AuthColors.webHomeInk,
               fontSize: 13,
               fontWeight: FontWeight.w700,
             ),
@@ -154,7 +156,10 @@ class AvailableDeveloperCard extends StatelessWidget {
           if (developer.allCompetences.isEmpty)
             const Text(
               'Non renseignées',
-              style: TextStyle(color: ProfileColors.muted, fontSize: 13),
+              style: TextStyle(
+                color: AuthColors.webHomeMuted,
+                fontSize: 13,
+              ),
             )
           else
             Wrap(
@@ -168,14 +173,14 @@ class AvailableDeveloperCard extends StatelessWidget {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEDF7F1),
-                        border: Border.all(color: const Color(0xFFB9DEC8)),
-                        borderRadius: BorderRadius.circular(999),
+                        color: AuthColors.webHomeCream,
+                        border: Border.all(color: AuthColors.webHomeLine),
+                        borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         competence,
                         style: const TextStyle(
-                          color: ProfileColors.heading,
+                          color: AuthColors.webHomeBrown,
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
                         ),
@@ -185,14 +190,14 @@ class AvailableDeveloperCard extends StatelessWidget {
                   .toList(),
             ),
           const SizedBox(height: 14),
-          const Divider(height: 1, color: ProfileColors.cardBorder),
+          const Divider(height: 1, color: AuthColors.webHomeLineSoft),
           const SizedBox(height: 12),
           Row(
             children: [
               const Icon(
                 Icons.mail_outline,
                 size: 16,
-                color: ProfileColors.muted,
+                color: AuthColors.webHomeMuted,
               ),
               const SizedBox(width: 6),
               Expanded(
@@ -200,7 +205,7 @@ class AvailableDeveloperCard extends StatelessWidget {
                   developer.email,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: ProfileColors.muted,
+                    color: AuthColors.webHomeMuted,
                     fontSize: 13,
                   ),
                 ),
@@ -210,10 +215,15 @@ class AvailableDeveloperCard extends StatelessWidget {
                 ElevatedButton(
                   onPressed: onContact,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: ProfileColors.green,
-                    foregroundColor: ProfileColors.white,
+                    backgroundColor: AuthColors.webHomeBrown,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(4),
                     ),
                   ),
                   child: const Text(
@@ -241,11 +251,14 @@ class _MetaChip extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: ProfileColors.muted),
+        Icon(icon, size: 15, color: AuthColors.webHomeMuted),
         const SizedBox(width: 4),
         Text(
           label,
-          style: const TextStyle(color: ProfileColors.muted, fontSize: 13),
+          style: const TextStyle(
+            color: AuthColors.webHomeMuted,
+            fontSize: 13,
+          ),
         ),
       ],
     );
