@@ -12,6 +12,13 @@ PostgreSQL existants** (aucun serveur n'est créé côté mobile).
 - Le JWT est enregistré avec `flutter_secure_storage` (Keystore Android),
   jamais le mot de passe.
 
+## Matching des offres
+
+Depuis « Mes offres », une organisation peut ouvrir « Voir les profils
+compatibles » pour consulter les développeurs correspondants à une offre.
+L'écran appelle `GET /api/organisation/offres/{id}/matching` avec le JWT de la
+session courante.
+
 ### Organisation du code
 
 | Dossier | Rôle |

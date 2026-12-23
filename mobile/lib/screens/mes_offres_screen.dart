@@ -5,6 +5,7 @@ import '../models/offre.dart';
 import '../services/offre_service.dart';
 import '../widgets/profile_status_message.dart';
 import 'ajouter_offre_screen.dart';
+import 'matching_screen.dart';
 
 /// US-29 : liste des offres de l'organisation
 /// US-30 : suppression d'une offre
@@ -247,6 +248,26 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
               style: const TextStyle(fontSize: 12, color: AuthColors.webHomeMuted),
             ),
           ],
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => MatchingScreen(
+                    offreId: offre.id,
+                    titreOffre: offre.titre,
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.groups),
+            label: const Text('Voir les profils compatibles'),
+            style: FilledButton.styleFrom(
+              backgroundColor: AuthColors.webHomeBrown,
+              foregroundColor: Colors.white,
+              elevation: 0,
+            ),
+          ),
         ],
       ),
     );
