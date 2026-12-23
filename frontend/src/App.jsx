@@ -4,6 +4,7 @@ import FrameworksSkills from "./components/FrameworksSkills";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MesOffres from "./pages/MesOffres";
 import AjouterOffre from "./pages/AjouterOffre";
+import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Developer from "./pages/Developer";
@@ -25,9 +26,10 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route element={<AppLayout />}>
-        <Route path="/" element={<Navigate to="/login" replace />} />
+      {/* Page d'accueil publique : elle a son propre en-tête et pied de page */}
+      <Route path="/" element={<Home />} />
 
+      <Route element={<AppLayout />}>
         <Route
           path="/login"
           element={
