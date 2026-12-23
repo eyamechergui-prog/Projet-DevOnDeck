@@ -1,83 +1,144 @@
-/* ===== AjouterOffre.module.css : design de la page "Ajouter un poste" ===== */
-/* Le code de la page ne change pas : on style les balises (h2, form, label...) à l'intérieur de .container */
+/* Page Ajouter un poste */
 
 .container {
+  --beige: #f3f0e7;
+  --brown: #594936;
+  --brown-dark: #453828;
+  --text: #242424;
+  --muted: #737373;
+  --border: #e2ded6;
+
   box-sizing: border-box;
   width: 100%;
-  max-width: 640px;
-  margin: 30px auto;
-  padding: 0 16px;
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 24px;
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #14452f;
+  color: var(--text);
 }
 
 .container h2 {
-  font-size: 26px;
-  margin-bottom: 22px;
+  margin: 0 0 24px;
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
-/* le formulaire devient une carte blanche arrondie */
+/* Carte du formulaire */
+
 .container form {
-  background-color: white;
-  border-radius: 22px;
-  padding: 28px;
-  border: 1px solid #e6efe9;
-  box-shadow: 0 4px 18px rgba(20, 69, 47, 0.06);
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(36, 36, 36, 0.04);
 }
+
+/* Labels */
 
 .container label {
   display: block;
+  color: var(--text);
   font-size: 14px;
-  font-weight: 700;
-  margin: 14px 0 8px;
+  font-weight: 600;
+  margin: 18px 0 8px;
 }
+
+/* Champs du formulaire */
 
 .container input,
 .container textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #dbe7df;
-  border-radius: 12px;
-  background-color: #fafcfb;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background-color: #ffffff;
   font-size: 14px;
   font-family: inherit;
-  color: #14452f;
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+.container input::placeholder,
+.container textarea::placeholder {
+  color: #929292;
+}
+
+/* Focus des champs */
 
 .container input:focus,
 .container textarea:focus {
   outline: none;
-  border-color: #1e7e57;
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(89, 73, 54, 0.1);
 }
 
 .container textarea {
-  height: 120px;
+  min-height: 120px;
   resize: vertical;
+  line-height: 1.6;
 }
 
-/* grand bouton vert avec dégradé */
+/* Bouton Publier */
+
 .container button {
   width: 100%;
-  margin-top: 22px;
-  padding: 16px;
+  margin-top: 26px;
+  padding: 14px 20px;
   border: none;
-  border-radius: 14px;
-  background: linear-gradient(90deg, #1e7e57, #2a9d6a);
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
+  border-radius: 5px;
+  background: var(--brown);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.container button:hover {
-  opacity: 0.9;
+.container button:hover:not(:disabled) {
+  background: var(--brown-dark);
 }
 
-/* message d'erreur */
+.container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.container button:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+}
+
+/* Messages d'erreur */
+
 .erreur {
-  color: #c62828;
-  font-size: 14px;
+  color: #b42318;
+  background: #fff2f0;
+  border: 1px solid #f3c6c1;
+  border-radius: 5px;
+  padding: 12px 14px;
+  font-size: 13px;
   margin-top: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .container {
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .container h2 {
+    font-size: 24px;
+  }
+
+  .container form {
+    padding: 22px 18px;
+  }
 }
