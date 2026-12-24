@@ -5,6 +5,7 @@ import '../models/offre.dart';
 import '../services/offre_service.dart';
 import '../widgets/profile_status_message.dart';
 import 'ajouter_offre_screen.dart';
+import 'candidatures_recues_screen.dart';
 
 /// US-29 : liste des offres de l'organisation
 /// US-30 : suppression d'une offre
@@ -247,6 +248,28 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
               style: const TextStyle(fontSize: 12, color: AuthColors.webHomeMuted),
             ),
           ],
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CandidaturesRecuesScreen(
+                    offreId: offre.id,
+                    offreTitre: offre.titre,
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.inbox_outlined),
+            label: const Text('Voir les candidatures'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AuthColors.webHomeBrown,
+              side: const BorderSide(color: AuthColors.webHomeBrown),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
+            ),
+          ),
         ],
       ),
     );
