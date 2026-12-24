@@ -15,6 +15,8 @@ import OrganizationProfilePage from "./pages/OrganizationProfilePage";
 // US-17 : messagerie organisation -> développeur
 import MessagesDeveloppeur from "./pages/MessagesDeveloppeur";
 import MessagesEnvoyes from "./pages/MessagesEnvoyes";
+// Candidatures reçues par l'organisation
+import CandidaturesRecues from "./pages/CandidaturesRecues";
 import DeveloperDirectoryPage from "./pages/DeveloperDirectoryPage";
 import DeveloperSearchPage from "./pages/DeveloperSearchPage";
 import DeveloperProfilePage from "./profile/DeveloperProfilePage";
@@ -63,6 +65,7 @@ function AppRoutes() {
           <Route path="/organization/profil" element={<OrganizationProfilePage />} />
           <Route path="/organization/offres" element={<MesOffres />} />
           <Route path="/organization/offres/ajouter" element={<AjouterOffre />} />
+          <Route path="/organization/candidatures" element={<CandidaturesRecues />} />
           <Route path="/organization/messages" element={<MessagesEnvoyes />} />
           <Route path="/organization/developpeurs" element={<DeveloperDirectoryPage />} />
           <Route path="/organization/recherche" element={<DeveloperSearchPage />} />

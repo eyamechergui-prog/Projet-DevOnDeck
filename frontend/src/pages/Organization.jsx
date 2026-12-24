@@ -77,6 +77,21 @@ function Organization() {
             </Link>
 
             <Link
+              to="/organization/candidatures"
+              className={styles.featureLink}
+            >
+              <div>
+                <h3>Candidatures reçues</h3>
+                <p>
+                  Consultez les développeurs qui ont postulé à vos offres.
+                </p>
+              </div>
+              <span className={styles.arrow} aria-hidden="true">
+                →
+              </span>
+            </Link>
+
+            <Link
               to="/organization/developpeurs"
               className={styles.featureLink}
             >
