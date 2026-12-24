@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -63,11 +65,18 @@ class _HomeShellState extends State<HomeShell> {
   // l'annuaire, la recherche et l'écran des messages.
   final MessageProvider _messages = MessageProvider(MessageService());
 
+  // Badge de messages non lus rafraîchi automatiquement (développeur).
+  Timer? _unreadTimer;
+
   @override
   void initState() {
     super.initState();
     if (widget.session.isDeveloper) {
       _messages.refreshUnreadCount();
+      _unreadTimer = Timer.periodic(
+        const Duration(seconds: 20),
+        (_) => _messages.refreshUnreadCount(),
+      );
     } else {
       _loadAccountProfile();
     }
@@ -139,6 +148,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   void dispose() {
+    _unreadTimer?.cancel();
     _messages.dispose();
     super.dispose();
   }
