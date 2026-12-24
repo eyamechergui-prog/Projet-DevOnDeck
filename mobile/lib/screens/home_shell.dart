@@ -20,6 +20,7 @@ import '../services/profile_service.dart';
 import '../widgets/organization_account_menu.dart';
 import 'developer_directory_screen.dart';
 import 'developer_search_screen.dart';
+import 'candidatures_recues_screen.dart';
 import 'mes_offres_screen.dart';
 import 'messages_screen.dart';
 import 'organization_profile_screen.dart';
@@ -118,6 +119,9 @@ class _HomeShellState extends State<HomeShell> {
       case OrganizationAccountMenuAction.offers:
         _selectOrganizationTab(2);
         break;
+      case OrganizationAccountMenuAction.candidatures:
+        _openCandidatures();
+        break;
       case OrganizationAccountMenuAction.messages:
         _openMessages();
         break;
@@ -137,6 +141,14 @@ class _HomeShellState extends State<HomeShell> {
   void dispose() {
     _messages.dispose();
     super.dispose();
+  }
+
+  Future<void> _openCandidatures() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const CandidaturesRecuesScreen(),
+      ),
+    );
   }
 
   Future<void> _openMessages() async {
@@ -280,6 +292,13 @@ class _HomeShellState extends State<HomeShell> {
               style: TextStyle(color: appBarTitleColor, fontSize: 14),
             ),
             actions: [
+              if (!isDeveloper)
+                IconButton(
+                  onPressed: _openCandidatures,
+                  tooltip: 'Candidatures reçues',
+                  color: appBarIconColor,
+                  icon: const Icon(Icons.inbox_outlined),
+                ),
               Consumer<MessageProvider>(
                 builder: (context, messages, _) => IconButton(
                   onPressed: _openMessages,
