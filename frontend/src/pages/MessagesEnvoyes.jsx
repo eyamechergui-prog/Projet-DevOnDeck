@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getMessagesEnvoyes, getMessageError } from "../services/messageService";
 import styles from "./Messages.module.css";
@@ -10,17 +10,31 @@ function formaterDate(valeur) {
 }
 
 // US-17 : l'organisation retrouve les messages qu'elle a envoyés aux candidats.
+// Recharge automatiquement toutes les 15 secondes pour voir les accusés de lecture.
 function MessagesEnvoyes() {
   const [messages, setMessages] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
 
-  useEffect(() => {
-    getMessagesEnvoyes()
-      .then((response) => setMessages(response.data))
-      .catch((error) => setErreur(getMessageError(error)))
-      .finally(() => setChargement(false));
+  const chargerMessages = useCallback(async ({ silencieux = false } = {}) => {
+    try {
+      const response = await getMessagesEnvoyes();
+      setMessages(Array.isArray(response.data) ? response.data : []);
+      setErreur("");
+    } catch (error) {
+      if (!silencieux) setErreur(getMessageError(error));
+    } finally {
+      if (!silencieux) setChargement(false);
+    }
   }, []);
+
+  useEffect(() => {
+    chargerMessages();
+    const intervalId = window.setInterval(() => {
+      chargerMessages({ silencieux: true });
+    }, 15000);
+    return () => window.clearInterval(intervalId);
+  }, [chargerMessages]);
 
   return (
     <div className={styles.container}>

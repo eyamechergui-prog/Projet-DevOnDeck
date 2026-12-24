@@ -5,6 +5,7 @@ import {
   getAssetUrl,
   getOrganizationProfile,
 } from "../../services/organizationProfileService";
+import { getNombreNonLus } from "../../services/messageService";
 import styles from "./AppLayout.module.css";
 
 const ACCOUNT_ICONS = {
@@ -120,6 +121,8 @@ function AppHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [accountProfile, setAccountProfile] = useState(null);
+  // US-17 : nombre de messages non lus du développeur (badge dans le menu)
+  const [nonLus, setNonLus] = useState(0);
   const headerRef = useRef(null);
   const accountMenuRef = useRef(null);
   const mobileMenuButtonRef = useRef(null);
@@ -138,7 +141,10 @@ function AppHeader() {
         { to: "/developer", label: "Espace développeur" },
         { to: "/profile", label: "Mon profil" },
         { to: "/developer/offres", label: "Offres disponibles" },
-        { to: "/developer/messages", label: "Messages" },
+        {
+          to: "/developer/messages",
+          label: nonLus > 0 ? `Messages (${nonLus})` : "Messages",
+        },
         {
           to: "/profile/frameworks",
           label: "Mes frameworks et bibliothèques",
@@ -183,7 +189,11 @@ function AppHeader() {
             label: "Offres disponibles",
             icon: "briefcase",
           },
-          { to: "/developer/messages", label: "Messages", icon: "mail" },
+          {
+            to: "/developer/messages",
+            label: nonLus > 0 ? `Messages (${nonLus})` : "Messages",
+            icon: "mail",
+          },
           {
             to: "/profile/frameworks",
             label: "Frameworks & bibliothèques",
@@ -215,6 +225,36 @@ function AppHeader() {
     setIsMobileMenuOpen(false);
     setIsAccountMenuOpen(false);
   }
+
+  // US-17 : le développeur voit arriver les nouveaux messages sans recharger
+  // la page (badge du menu mis à jour toutes les 30 secondes).
+  useEffect(() => {
+    if (!isDeveloper) {
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    function chargerNonLus() {
+      getNombreNonLus()
+        .then((response) => {
+          if (!cancelled) {
+            setNonLus(Number(response.data?.count) || 0);
+          }
+        })
+        .catch(() => {
+          // silencieux : on garde la dernière valeur connue
+        });
+    }
+
+    chargerNonLus();
+    const intervalId = window.setInterval(chargerNonLus, 30000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+    };
+  }, [isDeveloper]);
 
   useEffect(() => {
     if (!isOrganization) {
