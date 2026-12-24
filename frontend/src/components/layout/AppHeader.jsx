@@ -33,6 +33,12 @@ const ACCOUNT_ICONS = {
       <path d="m4 7 8 6 8-6" />
     </>
   ),
+  inbox: (
+    <>
+      <path d="M4 5h16v14H4z" />
+      <path d="M4 13h4.5l1.5 2.5h4L15.5 13H20" />
+    </>
+  ),
   users: (
     <>
       <circle cx="9" cy="8" r="3.5" />
@@ -143,6 +149,7 @@ function AppHeader() {
           { to: "/organization", label: "Espace organisation" },
           { to: "/organization/profil", label: "Mon profil" },
           { to: "/organization/offres", label: "Mes offres" },
+          { to: "/organization/candidatures", label: "Candidatures" },
           { to: "/organization/developpeurs", label: "Développeurs" },
           { to: "/organization/recherche", label: "Recherche" },
           { to: "/organization/messages", label: "Messages" },
@@ -154,6 +161,11 @@ function AppHeader() {
         { to: "/organization/profil", label: "Mon profil", icon: "profile" },
         { to: "/organization", label: "Espace organisation", icon: "home" },
         { to: "/organization/offres", label: "Mes offres", icon: "briefcase" },
+        {
+          to: "/organization/candidatures",
+          label: "Candidatures reçues",
+          icon: "inbox",
+        },
         { to: "/organization/messages", label: "Messages", icon: "mail" },
         {
           to: "/organization/developpeurs",
