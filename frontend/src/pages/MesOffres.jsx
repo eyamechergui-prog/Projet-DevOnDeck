@@ -192,6 +192,14 @@ function MesOffres() {
                   : "Voir les profils compatibles"}
             </button>
 
+            {/* Candidatures reçues pour cette offre */}
+            <Link
+              to={`/organization/candidatures?offreId=${offre.id}`}
+              className={styles.candidatures}
+            >
+              Voir les candidatures
+            </Link>
+
             {/* Bouton de suppression existant */}
             <button
               type="button"

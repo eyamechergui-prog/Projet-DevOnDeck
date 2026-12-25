@@ -18,4 +18,22 @@ public interface CandidatureRepository extends JpaRepository<Candidature, Long> 
 
     // supprime toutes les candidatures d'une offre (utilisé par US-11)
     void deleteByOffreId(Long offreId);
+
+    // candidatures reçues par une organisation, toutes offres confondues
+    @Query("select c from Candidature c "
+            + "join fetch c.developpeur "
+            + "join fetch c.offre o "
+            + "where o.organisation.id = :organisationId "
+            + "order by c.datePostulation desc, c.id desc")
+    List<Candidature> findByOrganisationId(@Param("organisationId") Long organisationId);
+
+    // candidatures reçues par une organisation pour une offre précise
+    @Query("select c from Candidature c "
+            + "join fetch c.developpeur "
+            + "join fetch c.offre o "
+            + "where o.id = :offreId and o.organisation.id = :organisationId "
+            + "order by c.datePostulation desc, c.id desc")
+    List<Candidature> findByOffreIdAndOrganisationId(
+            @Param("offreId") Long offreId,
+            @Param("organisationId") Long organisationId);
 }

@@ -27,6 +27,21 @@ class MessageProvider extends ChangeNotifier {
 
   Future<void> loadSent() => _load(_service.getSentMessages);
 
+  /// Rechargement silencieux (sans spinner) pour l'actualisation automatique.
+  Future<void> refreshInbox() => _silentLoad(_service.getInbox);
+
+  Future<void> refreshSent() => _silentLoad(_service.getSentMessages);
+
+  Future<void> _silentLoad(Future<List<Message>> Function() fetch) async {
+    try {
+      _messages = await fetch();
+      errorMessage = null;
+      notifyListeners();
+    } on MessageApiException {
+      // silencieux : on garde les messages déjà affichés
+    }
+  }
+
   Future<void> _load(Future<List<Message>> Function() fetch) async {
     isLoading = true;
     errorMessage = null;

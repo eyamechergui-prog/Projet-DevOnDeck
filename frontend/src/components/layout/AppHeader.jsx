@@ -5,6 +5,7 @@ import {
   getAssetUrl,
   getOrganizationProfile,
 } from "../../services/organizationProfileService";
+import { getNombreNonLus } from "../../services/messageService";
 import styles from "./AppLayout.module.css";
 
 const ACCOUNT_ICONS = {
@@ -31,6 +32,12 @@ const ACCOUNT_ICONS = {
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  inbox: (
+    <>
+      <path d="M4 5h16v14H4z" />
+      <path d="M4 13h4.5l1.5 2.5h4L15.5 13H20" />
     </>
   ),
   users: (
@@ -114,6 +121,8 @@ function AppHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [accountProfile, setAccountProfile] = useState(null);
+  // US-17 : nombre de messages non lus du développeur (badge dans le menu)
+  const [nonLus, setNonLus] = useState(0);
   const headerRef = useRef(null);
   const accountMenuRef = useRef(null);
   const mobileMenuButtonRef = useRef(null);
@@ -132,7 +141,10 @@ function AppHeader() {
         { to: "/developer", label: "Espace développeur" },
         { to: "/profile", label: "Mon profil" },
         { to: "/developer/offres", label: "Offres disponibles" },
-        { to: "/developer/messages", label: "Messages" },
+        {
+          to: "/developer/messages",
+          label: nonLus > 0 ? `Messages (${nonLus})` : "Messages",
+        },
         {
           to: "/profile/frameworks",
           label: "Mes frameworks et bibliothèques",
@@ -143,6 +155,7 @@ function AppHeader() {
           { to: "/organization", label: "Espace organisation" },
           { to: "/organization/profil", label: "Mon profil" },
           { to: "/organization/offres", label: "Mes offres" },
+          { to: "/organization/candidatures", label: "Candidatures" },
           { to: "/organization/developpeurs", label: "Développeurs" },
           { to: "/organization/recherche", label: "Recherche" },
           { to: "/organization/messages", label: "Messages" },
@@ -154,6 +167,11 @@ function AppHeader() {
         { to: "/organization/profil", label: "Mon profil", icon: "profile" },
         { to: "/organization", label: "Espace organisation", icon: "home" },
         { to: "/organization/offres", label: "Mes offres", icon: "briefcase" },
+        {
+          to: "/organization/candidatures",
+          label: "Candidatures reçues",
+          icon: "inbox",
+        },
         { to: "/organization/messages", label: "Messages", icon: "mail" },
         {
           to: "/organization/developpeurs",
@@ -171,7 +189,11 @@ function AppHeader() {
             label: "Offres disponibles",
             icon: "briefcase",
           },
-          { to: "/developer/messages", label: "Messages", icon: "mail" },
+          {
+            to: "/developer/messages",
+            label: nonLus > 0 ? `Messages (${nonLus})` : "Messages",
+            icon: "mail",
+          },
           {
             to: "/profile/frameworks",
             label: "Frameworks & bibliothèques",
@@ -203,6 +225,36 @@ function AppHeader() {
     setIsMobileMenuOpen(false);
     setIsAccountMenuOpen(false);
   }
+
+  // US-17 : le développeur voit arriver les nouveaux messages sans recharger
+  // la page (badge du menu mis à jour toutes les 30 secondes).
+  useEffect(() => {
+    if (!isDeveloper) {
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    function chargerNonLus() {
+      getNombreNonLus()
+        .then((response) => {
+          if (!cancelled) {
+            setNonLus(Number(response.data?.count) || 0);
+          }
+        })
+        .catch(() => {
+          // silencieux : on garde la dernière valeur connue
+        });
+    }
+
+    chargerNonLus();
+    const intervalId = window.setInterval(chargerNonLus, 30000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+    };
+  }, [isDeveloper]);
 
   useEffect(() => {
     if (!isOrganization) {

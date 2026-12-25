@@ -8,6 +8,7 @@ enum OrganizationAccountMenuAction {
   profile,
   organization,
   offers,
+  candidatures,
   messages,
   developers,
   search,
@@ -168,6 +169,11 @@ class OrganizationAccountMenu extends StatelessWidget {
           'Mes offres',
           Icons.work_outline,
           active: activeTabIndex == 2,
+        ),
+        _item(
+          OrganizationAccountMenuAction.candidatures,
+          'Candidatures reçues',
+          Icons.inbox_outlined,
         ),
         _item(
           OrganizationAccountMenuAction.messages,
