@@ -25,6 +25,7 @@ import 'developer_search_screen.dart';
 import 'candidatures_recues_screen.dart';
 import 'mes_offres_screen.dart';
 import 'messages_screen.dart';
+import 'offres_developpeur_screen.dart';
 import 'organization_profile_screen.dart';
 import 'profile_screen.dart';
 
@@ -50,6 +51,9 @@ class _HomeShellState extends State<HomeShell> {
   // Organisation : 0 = annuaire, 1 = recherche par compétences,
   // 2 = mes offres, 3 = profil de l'organisation.
   int _orgTabIndex = 0;
+  
+  // Développeur : 0 = mon profil, 1 = offres disponibles (US-12).
+  int _developerTab = 0;
 
   // Onglet demandé dans le profil organisation (Mon profil / Paramètres).
   OrganizationProfileTab _orgProfileTab = OrganizationProfileTab.profile;
@@ -206,10 +210,71 @@ class _HomeShellState extends State<HomeShell> {
     }
   }
 
-  Widget _buildDeveloperSpace() {
-    return ChangeNotifierProvider(
-      create: (_) => ProfileProvider(ProfileService()),
-      child: const ProfileScreen(),
+    Widget _buildDeveloperSpace() {
+    // IndexedStack garde les deux écrans en vie : en changeant d'onglet,
+    // le profil en cours de saisie n'est pas perdu.
+    return IndexedStack(
+      index: _developerTab,
+      children: [
+        ChangeNotifierProvider(
+          create: (_) => ProfileProvider(ProfileService()),
+          child: const ProfileScreen(),
+        ),
+        const OffresDeveloppeurScreen(),
+      ],
+    );
+  }
+
+  // Barre du bas du développeur (Mon profil / Offres), aux couleurs
+  // du profil développeur.
+  Widget _buildDeveloperNavigationBar() {
+    return NavigationBarTheme(
+      data: NavigationBarThemeData(
+        backgroundColor: DeveloperProfileColors.white,
+        indicatorColor: DeveloperProfileColors.beige,
+        surfaceTintColor: Colors.transparent,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            color: selected
+                ? DeveloperProfileColors.accent
+                : DeveloperProfileColors.muted,
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+          );
+        }),
+      ),
+      child: NavigationBar(
+        backgroundColor: DeveloperProfileColors.white,
+        indicatorColor: DeveloperProfileColors.beige,
+        selectedIndex: _developerTab,
+        onDestinationSelected: (index) =>
+            setState(() => _developerTab = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(
+              Icons.person_outline,
+              color: DeveloperProfileColors.muted,
+            ),
+            selectedIcon: Icon(
+              Icons.person,
+              color: DeveloperProfileColors.accent,
+            ),
+            label: 'Mon profil',
+          ),
+          NavigationDestination(
+            icon: Icon(
+              Icons.work_outline,
+              color: DeveloperProfileColors.muted,
+            ),
+            selectedIcon: Icon(
+              Icons.work,
+              color: DeveloperProfileColors.accent,
+            ),
+            label: 'Offres',
+          ),
+        ],
+      ),
     );
   }
 
@@ -283,10 +348,14 @@ class _HomeShellState extends State<HomeShell> {
       child: PopScope(
         // Le bouton retour d'Android revient vers l'annuaire depuis Recherche,
         // Mes offres ou le profil.
-        canPop: isDeveloper || _orgTabIndex == 0,
+               // Le développeur qui est sur l'onglet « Offres » revient d'abord au profil.
+        canPop: isDeveloper ? _developerTab == 0 : _orgTabIndex == 0,
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) {
-            setState(() => _orgTabIndex = 0);
+            setState(() {
+              _orgTabIndex = 0;
+              _developerTab = 0;
+            });
           }
         },
         child: Scaffold(
@@ -344,7 +413,7 @@ class _HomeShellState extends State<HomeShell> {
               ? _buildDeveloperSpace()
               : _buildOrganizationSpace(),
           bottomNavigationBar: isDeveloper
-              ? null
+              ? _buildDeveloperNavigationBar()
               : NavigationBarTheme(
                   data: NavigationBarThemeData(
                     backgroundColor: AuthColors.bgWhite,
