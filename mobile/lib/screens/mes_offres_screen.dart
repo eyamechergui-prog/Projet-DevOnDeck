@@ -6,6 +6,7 @@ import '../services/offre_service.dart';
 import '../widgets/profile_status_message.dart';
 import 'ajouter_offre_screen.dart';
 import 'candidatures_recues_screen.dart';
+import 'matching_screen.dart';
 
 /// US-29 : liste des offres de l'organisation
 /// US-30 : suppression d'une offre
@@ -249,26 +250,51 @@ class _MesOffresScreenState extends State<MesOffresScreen> {
             ),
           ],
           const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => CandidaturesRecuesScreen(
-                    offreId: offre.id,
-                    offreTitre: offre.titre,
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              FilledButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => MatchingScreen(
+                        offreId: offre.id,
+                        titreOffre: offre.titre,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.groups),
+                label: const Text('Voir les profils compatibles'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AuthColors.webHomeBrown,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CandidaturesRecuesScreen(
+                        offreId: offre.id,
+                        offreTitre: offre.titre,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.inbox_outlined),
+                label: const Text('Voir les candidatures'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AuthColors.webHomeBrown,
+                  side: const BorderSide(color: AuthColors.webHomeBrown),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
-              );
-            },
-            icon: const Icon(Icons.inbox_outlined),
-            label: const Text('Voir les candidatures'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AuthColors.webHomeBrown,
-              side: const BorderSide(color: AuthColors.webHomeBrown),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
               ),
-            ),
+            ],
           ),
         ],
       ),
