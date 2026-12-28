@@ -23,6 +23,7 @@ import '../widgets/organization_account_menu.dart';
 import 'developer_directory_screen.dart';
 import 'developer_search_screen.dart';
 import 'candidatures_recues_screen.dart';
+import 'dashboard_screen.dart';
 import 'mes_offres_screen.dart';
 import 'messages_screen.dart';
 import 'offres_developpeur_screen.dart';
@@ -48,11 +49,12 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  // Organisation : 0 = annuaire, 1 = recherche par compétences,
-  // 2 = mes offres, 3 = profil de l'organisation.
+  // Organisation : 0 = tableau de bord, 1 = annuaire,
+  // 2 = recherche par compétences, 3 = mes offres, 4 = profil.
   int _orgTabIndex = 0;
   
-  // Développeur : 0 = mon profil, 1 = offres disponibles (US-12).
+  // Développeur : 0 = tableau de bord, 1 = mon profil,
+  // 2 = offres disponibles.
   int _developerTab = 0;
 
   // Onglet demandé dans le profil organisation (Mon profil / Paramètres).
@@ -118,19 +120,19 @@ class _HomeShellState extends State<HomeShell> {
     switch (action) {
       case OrganizationAccountMenuAction.profile:
         _selectOrganizationTab(
-          3,
+          4,
           profileTab: OrganizationProfileTab.profile,
         );
         break;
       case OrganizationAccountMenuAction.organization:
       case OrganizationAccountMenuAction.developers:
-        _selectOrganizationTab(0);
-        break;
-      case OrganizationAccountMenuAction.search:
         _selectOrganizationTab(1);
         break;
-      case OrganizationAccountMenuAction.offers:
+      case OrganizationAccountMenuAction.search:
         _selectOrganizationTab(2);
+        break;
+      case OrganizationAccountMenuAction.offers:
+        _selectOrganizationTab(3);
         break;
       case OrganizationAccountMenuAction.candidatures:
         _openCandidatures();
@@ -140,7 +142,7 @@ class _HomeShellState extends State<HomeShell> {
         break;
       case OrganizationAccountMenuAction.settings:
         _selectOrganizationTab(
-          3,
+          4,
           profileTab: OrganizationProfileTab.settings,
         );
         break;
@@ -211,11 +213,21 @@ class _HomeShellState extends State<HomeShell> {
   }
 
     Widget _buildDeveloperSpace() {
-    // IndexedStack garde les deux écrans en vie : en changeant d'onglet,
+    // IndexedStack garde les écrans en vie : en changeant d'onglet,
     // le profil en cours de saisie n'est pas perdu.
     return IndexedStack(
       index: _developerTab,
       children: [
+        DashboardScreen(
+          isDeveloper: true,
+          sessionEmail: widget.session.email,
+          onOpenProfile: () => setState(() => _developerTab = 1),
+          onOpenOffers: () => setState(() => _developerTab = 2),
+          onOpenMessages: _openMessages,
+          onOpenDirectory: () {},
+          onOpenSearch: () {},
+          onOpenCandidatures: () {},
+        ),
         ChangeNotifierProvider(
           create: (_) => ProfileProvider(ProfileService()),
           child: const ProfileScreen(),
@@ -253,6 +265,17 @@ class _HomeShellState extends State<HomeShell> {
         destinations: const [
           NavigationDestination(
             icon: Icon(
+              Icons.dashboard_outlined,
+              color: DeveloperProfileColors.muted,
+            ),
+            selectedIcon: Icon(
+              Icons.dashboard,
+              color: DeveloperProfileColors.accent,
+            ),
+            label: 'Tableau de bord',
+          ),
+          NavigationDestination(
+            icon: Icon(
               Icons.person_outline,
               color: DeveloperProfileColors.muted,
             ),
@@ -279,9 +302,25 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Widget _buildOrganizationSpace() {
-    if (_orgTabIndex == 2) return const MesOffresScreen();
+    if (_orgTabIndex == 0) {
+      return DashboardScreen(
+        isDeveloper: false,
+        sessionEmail: widget.session.email,
+        onOpenProfile: () => _selectOrganizationTab(
+          4,
+          profileTab: OrganizationProfileTab.profile,
+        ),
+        onOpenOffers: () => _selectOrganizationTab(3),
+        onOpenMessages: _openMessages,
+        onOpenDirectory: () => _selectOrganizationTab(1),
+        onOpenSearch: () => _selectOrganizationTab(2),
+        onOpenCandidatures: _openCandidatures,
+      );
+    }
 
-    if (_orgTabIndex == 3) {
+    if (_orgTabIndex == 3) return const MesOffresScreen();
+
+    if (_orgTabIndex == 4) {
       return ChangeNotifierProvider(
         create: (_) => OrganizationProfileProvider(
           OrganizationProfileService(),
@@ -294,8 +333,8 @@ class _HomeShellState extends State<HomeShell> {
           sessionEmail: widget.session.email,
           initialTab: _orgProfileTab,
           onRequestLogout: _confirmLogout,
-          onOpenDirectory: () => _selectOrganizationTab(0),
-          onOpenOffers: () => _selectOrganizationTab(2),
+          onOpenDirectory: () => _selectOrganizationTab(1),
+          onOpenOffers: () => _selectOrganizationTab(3),
           onOpenMessages: _openMessages,
         ),
       );
@@ -311,12 +350,12 @@ class _HomeShellState extends State<HomeShell> {
           create: (_) => DeveloperSearchProvider(DeveloperSearchService()),
         ),
       ],
-      child: _orgTabIndex == 1
+      child: _orgTabIndex == 2
           ? DeveloperSearchScreen(
-              onOpenDirectory: () => setState(() => _orgTabIndex = 0),
+              onOpenDirectory: () => setState(() => _orgTabIndex = 1),
             )
           : DeveloperDirectoryScreen(
-              onOpenSearch: () => setState(() => _orgTabIndex = 1),
+              onOpenSearch: () => setState(() => _orgTabIndex = 2),
             ),
     );
   }
@@ -327,7 +366,7 @@ class _HomeShellState extends State<HomeShell> {
     // Le profil organisation reprend le fond blanc de la page web ;
     // l'espace organisation (annuaire, recherche, offres) reprend le fond
     // crème de la page d'accueil web (Home.module.css : --cream).
-    final isOrgProfile = !isDeveloper && _orgTabIndex == 3;
+    final isOrgProfile = !isDeveloper && _orgTabIndex == 4;
     final scaffoldBackground = isDeveloper
         ? ProfileColors.pageBackground
         : isOrgProfile
@@ -437,13 +476,24 @@ class _HomeShellState extends State<HomeShell> {
                     indicatorColor: AuthColors.bgBeigeStrong,
                     selectedIndex: _orgTabIndex,
                     onDestinationSelected: (index) => setState(() {
-                      if (index == 3) {
+                      if (index == 4) {
                         _orgProfileTab = OrganizationProfileTab.profile;
                         _orgProfileRequestId++;
                       }
                       _orgTabIndex = index;
                     }),
                     destinations: const [
+                      NavigationDestination(
+                        icon: Icon(
+                          Icons.dashboard_outlined,
+                          color: AuthColors.webHomeMuted,
+                        ),
+                        selectedIcon: Icon(
+                          Icons.dashboard,
+                          color: AuthColors.webHomeBrown,
+                        ),
+                        label: 'Tableau de bord',
+                      ),
                       NavigationDestination(
                         icon: Icon(
                           Icons.groups_outlined,

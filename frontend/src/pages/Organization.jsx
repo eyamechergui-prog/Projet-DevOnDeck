@@ -1,153 +1,105 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { getMesOffres } from "../services/offreService";
+import { getCandidaturesRecues } from "../services/candidatureService";
+import { getOrganizationProfile } from "../services/organizationProfileService";
+import { getMessagesEnvoyes } from "../services/messageService";
 import styles from "./Organization.module.css";
 
 function Organization() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
+  const [profile, setProfile] = useState(null);
+  const [offres, setOffres] = useState([]);
+  const [candidatures, setCandidatures] = useState([]);
+  const [messages, setMessages] = useState([]);
+  const [chargement, setChargement] = useState(true);
+  const [erreur, setErreur] = useState("");
+
+  useEffect(() => {
+    let actif = true;
+    Promise.allSettled([
+      getOrganizationProfile(),
+      getMesOffres(),
+      getCandidaturesRecues(),
+      getMessagesEnvoyes(),
+    ]).then(([profilResult, offresResult, candidaturesResult, messagesResult]) => {
+      if (!actif) return;
+      if (profilResult.status === "fulfilled") setProfile(profilResult.value);
+      if (offresResult.status === "fulfilled") setOffres(Array.isArray(offresResult.value.data) ? offresResult.value.data : []);
+      if (candidaturesResult.status === "fulfilled") setCandidatures(Array.isArray(candidaturesResult.value.data) ? candidaturesResult.value.data : []);
+      if (messagesResult.status === "fulfilled") setMessages(Array.isArray(messagesResult.value.data) ? messagesResult.value.data : []);
+      setErreur([profilResult, offresResult, candidaturesResult].some((result) => result.status === "rejected")
+        ? "Certaines données du tableau de bord n’ont pas pu être chargées."
+        : "");
+      setChargement(false);
+    });
+    return () => { actif = false; };
+  }, []);
 
   return (
     <div className={styles.container}>
-      <aside className={styles.sidebar}>
-        <span className={styles.brandLabel}>
-          DevOnDeck · Espace Organisation
-        </span>
-
-        <div className={styles.intro}>
-          <h1 className={styles.title}>
-            Recrutez les talents tech qui vous correspondent.
-          </h1>
-
-          <p className={styles.description}>
-            Gérez vos offres et trouvez les développeurs
-            adaptés à vos besoins.
-          </p>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>Tableau de bord organisation</p>
+          <h1 className={styles.title}>{profile?.organizationName || "Votre espace recrutement"}</h1>
         </div>
+        <Link to="/organization/offres/ajouter" className={styles.primaryAction}>Publier une offre</Link>
+      </header>
 
-        <div className={styles.account}>
-          <span className={styles.accountLabel}>
-            Compte connecté
-          </span>
+      {erreur && <p className={styles.error} role="alert">{erreur}</p>}
+      {chargement && <p className={styles.loading}>Chargement du tableau de bord...</p>}
 
-          <p>{user?.email}</p>
-          <p>Rôle : Organisation</p>
-        </div>
-      </aside>
+      {!chargement && (
+        <>
+          <section className={styles.stats} aria-label="Résumé">
+            <article className={styles.statCard}><span>Offres publiées</span><strong>{offres.length}</strong></article>
+            <article className={styles.statCard}><span>Candidatures reçues</span><strong>{candidatures.length}</strong></article>
+            <article className={styles.statCard}><span>Messages envoyés</span><strong>{messages.length}</strong></article>
+          </section>
 
-      <section className={styles.content}>
-        <div className={styles.card}>
-          <h2 className={styles.heading}>
-            Bienvenue sur DevOnDeck
-          </h2>
+          <div className={styles.grid}>
+            <section className={styles.panel}>
+              <div className={styles.panelHeader}><h2>Profil organisation</h2><Link to="/organization/profil">Gérer</Link></div>
+              {profile ? (
+                <div className={styles.profileSummary}><div><strong>{profile.organizationName || "Organisation"}</strong><p>{profile.city || profile.country || "Informations à compléter"}</p></div></div>
+              ) : <p className={styles.empty}>Complétez le profil de votre organisation.</p>}
+              <p className={styles.meta}>{profile?.contactFullName || user?.email}</p>
+            </section>
 
-          <p className={styles.subtitle}>
-            Votre espace de recrutement
-          </p>
+            <section className={styles.panel}>
+              <div className={styles.panelHeader}><h2>Offres publiées</h2><Link to="/organization/offres">Gérer</Link></div>
+              {offres.length === 0 ? <p className={styles.empty}>Aucune offre publiée pour le moment.</p> : (
+                <ul className={styles.list}>
+                  {offres.slice(0, 4).map((offre) => (
+                    <li key={offre.id}><div><strong>{offre.titre}</strong><span>{offre.datePublication ? `Publiée le ${offre.datePublication}` : "Offre active"}</span></div><Link to={`/organization/candidatures?offreId=${offre.id}`}>Candidatures</Link></li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-          <div className={styles.featureActions}>
-            <Link
-              to="/organization/profil"
-              className={styles.featureLink}
-            >
-              <div>
-                <h3>Mon profil</h3>
-                <p>
-                  Consultez et mettez à jour les informations de votre
-                  organisation.
-                </p>
+            <section className={styles.panel}>
+              <div className={styles.panelHeader}><h2>Candidatures récentes</h2><Link to="/organization/candidatures">Voir tout</Link></div>
+              {candidatures.length === 0 ? <p className={styles.empty}>Aucune candidature reçue pour le moment.</p> : (
+                <ul className={styles.list}>
+                  {candidatures.slice(0, 4).map((candidature) => (
+                    <li key={candidature.id}><div><strong>{`${candidature.firstName || ""} ${candidature.lastName || ""}`.trim() || candidature.email}</strong><span>{candidature.offreTitre}</span></div><span className={styles.status}>{candidature.statut === "EN_ATTENTE" ? "En attente" : candidature.statut}</span></li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className={styles.panel}>
+              <div className={styles.panelHeader}><h2>Accès rapides</h2></div>
+              <div className={styles.quickLinks}>
+                <Link to="/organization/developpeurs">Développeurs disponibles</Link>
+                <Link to="/organization/recherche">Rechercher par compétences</Link>
+                <Link to="/organization/messages">Messages envoyés</Link>
               </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-
-            <Link
-              to="/organization/offres"
-              className={styles.featureLink}
-            >
-              <div>
-                <h3>Mes offres</h3>
-                <p>
-                  Gérez vos offres et consultez les résultats
-                  du matching.
-                </p>
-              </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-
-            <Link
-              to="/organization/candidatures"
-              className={styles.featureLink}
-            >
-              <div>
-                <h3>Candidatures reçues</h3>
-                <p>
-                  Consultez les développeurs qui ont postulé à vos offres.
-                </p>
-              </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-
-            <Link
-              to="/organization/developpeurs"
-              className={styles.featureLink}
-            >
-              <div>
-                <h3>Développeurs disponibles</h3>
-                <p>
-                  Découvrez les profils des développeurs
-                  disponibles.
-                </p>
-              </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-
-            <Link
-              to="/organization/recherche"
-              className={styles.featureLink}
-            >
-              <div>
-                <h3>Rechercher par compétences</h3>
-                <p>
-                  Trouvez les développeurs possédant
-                  les compétences recherchées.
-                </p>
-              </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-
-            <Link
-              to="/organization/messages"
-              className={styles.featureLink}
-            >
-              <div>
-                <h3>Messages envoyés</h3>
-                <p>
-                  Retrouvez les échanges avec les développeurs contactés.
-                </p>
-              </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
+            </section>
           </div>
-
-          <button
-            type="button"
-            className={styles.logoutButton}
-            onClick={logout}
-          >
-            Se déconnecter
-          </button>
-        </div>
-      </section>
+        </>
+      )}
     </div>
   );
 }
