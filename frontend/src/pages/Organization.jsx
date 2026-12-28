@@ -7,8 +7,11 @@ import { getOrganizationProfile } from "../services/organizationProfileService";
 import { getMessagesEnvoyes } from "../services/messageService";
 import styles from "./Organization.module.css";
 
+// Tableau de bord de l'organisation : profil, offres, candidatures et messages.
 function Organization() {
+  // Utilisateur connecté récupéré depuis le contexte d'authentification.
   const { user } = useAuth();
+  // États locaux : profil, listes de données et indicateurs de chargement/erreur.
   const [profile, setProfile] = useState(null);
   const [offres, setOffres] = useState([]);
   const [candidatures, setCandidatures] = useState([]);
@@ -16,8 +19,11 @@ function Organization() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
 
+  // Charge les données du tableau de bord en parallèle au montage du composant.
   useEffect(() => {
+    // Drapeau pour ignorer la réponse si le composant est démonté avant la fin.
     let actif = true;
+    // Promise.allSettled attend toutes les requêtes sans échouer si l'une échoue.
     Promise.allSettled([
       getOrganizationProfile(),
       getMesOffres(),
@@ -25,18 +31,23 @@ function Organization() {
       getMessagesEnvoyes(),
     ]).then(([profilResult, offresResult, candidaturesResult, messagesResult]) => {
       if (!actif) return;
+      // Remplit chaque état avec les données reçues quand la requête correspondante a réussi.
       if (profilResult.status === "fulfilled") setProfile(profilResult.value);
       if (offresResult.status === "fulfilled") setOffres(Array.isArray(offresResult.value.data) ? offresResult.value.data : []);
       if (candidaturesResult.status === "fulfilled") setCandidatures(Array.isArray(candidaturesResult.value.data) ? candidaturesResult.value.data : []);
       if (messagesResult.status === "fulfilled") setMessages(Array.isArray(messagesResult.value.data) ? messagesResult.value.data : []);
+      // Affiche un message si au moins une des données principales n'a pas pu être chargée.
       setErreur([profilResult, offresResult, candidaturesResult].some((result) => result.status === "rejected")
         ? "Certaines données du tableau de bord n’ont pas pu être chargées."
         : "");
+      // Le chargement est terminé, le tableau de bord peut s'afficher.
       setChargement(false);
     });
+    // Nettoyage : signale que le composant est démonté.
     return () => { actif = false; };
   }, []);
 
+  // Rendu : en-tête, statistiques et panneaux du tableau de bord.
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -47,17 +58,21 @@ function Organization() {
         <Link to="/organization/offres/ajouter" className={styles.primaryAction}>Publier une offre</Link>
       </header>
 
+      {/* Messages d'erreur et de chargement. */}
       {erreur && <p className={styles.error} role="alert">{erreur}</p>}
       {chargement && <p className={styles.loading}>Chargement du tableau de bord...</p>}
 
+      {/* Le contenu n'est affiché qu'une fois les données chargées. */}
       {!chargement && (
         <>
+          {/* Cartes de statistiques : offres, candidatures et messages envoyés. */}
           <section className={styles.stats} aria-label="Résumé">
             <article className={styles.statCard}><span>Offres publiées</span><strong>{offres.length}</strong></article>
             <article className={styles.statCard}><span>Candidatures reçues</span><strong>{candidatures.length}</strong></article>
             <article className={styles.statCard}><span>Messages envoyés</span><strong>{messages.length}</strong></article>
           </section>
 
+          {/* Grille des panneaux : profil, offres, candidatures et accès rapides. */}
           <div className={styles.grid}>
             <section className={styles.panel}>
               <div className={styles.panelHeader}><h2>Profil organisation</h2><Link to="/organization/profil">Gérer</Link></div>

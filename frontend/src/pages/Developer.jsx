@@ -6,8 +6,11 @@ import { getMyProfile } from "../profile/services/profileService";
 import { useAuth } from "../context/AuthContext";
 import styles from "./Developer.module.css";
 
+// Tableau de bord du développeur : profil, candidatures, messages et offres disponibles.
 function Developer() {
+  // Utilisateur connecté récupéré depuis le contexte d'authentification.
   const { user } = useAuth();
+  // États locaux : compteurs, listes de données et indicateurs de chargement/erreur.
   const [nonLus, setNonLus] = useState(0);
   const [offres, setOffres] = useState([]);
   const [messages, setMessages] = useState([]);
@@ -15,9 +18,12 @@ function Developer() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
 
+  // Charge toutes les données du tableau de bord en parallèle au montage du composant.
   useEffect(() => {
+    // Drapeau pour ignorer la réponse si le composant est démonté avant la fin.
     let actif = true;
 
+    // Promise.allSettled attend toutes les requêtes sans échouer si l'une échoue.
     Promise.allSettled([
       getMyProfile(),
       getOffresDisponibles(),
@@ -25,6 +31,7 @@ function Developer() {
       getNombreNonLus(),
     ]).then(([profilResult, offresResult, messagesResult, unreadResult]) => {
       if (!actif) return;
+      // Remplit chaque état avec les données reçues quand la requête correspondante a réussi.
       if (profilResult.status === "fulfilled") setProfile(profilResult.value);
       if (offresResult.status === "fulfilled") {
         setOffres(Array.isArray(offresResult.value.data) ? offresResult.value.data : []);
@@ -35,18 +42,23 @@ function Developer() {
       if (unreadResult.status === "fulfilled") {
         setNonLus(unreadResult.value.data?.count ?? 0);
       }
+      // Affiche un message si au moins une des données principales n'a pas pu être chargée.
       setErreur([profilResult, offresResult, messagesResult].some((result) => result.status === "rejected")
         ? "Certaines données du tableau de bord n’ont pas pu être chargées."
         : "");
+      // Le chargement est terminé, le tableau de bord peut s'afficher.
       setChargement(false);
     });
 
+    // Nettoyage : signale que le composant est démonté.
     return () => { actif = false; };
   }, []);
 
+  // Filtre les offres déjà postulées et prépare le nom complet de l'utilisateur.
   const candidatures = offres.filter((offre) => offre.dejaPostule);
   const nom = [profile?.firstName, profile?.lastName].filter(Boolean).join(" ");
 
+  // Rendu : en-tête, statistiques et panneaux du tableau de bord.
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -57,17 +69,21 @@ function Developer() {
         <Link to="/profile" className={styles.primaryAction}>Modifier mon profil</Link>
       </header>
 
+      {/* Messages d'erreur et de chargement. */}
       {erreur && <p className={styles.error} role="alert">{erreur}</p>}
       {chargement && <p className={styles.loading}>Chargement du tableau de bord...</p>}
 
+      {/* Le contenu n'est affiché qu'une fois les données chargées. */}
       {!chargement && (
         <>
+          {/* Cartes de statistiques : candidatures, offres et messages non lus. */}
           <section className={styles.stats} aria-label="Résumé">
             <article className={styles.statCard}><span>Candidatures envoyées</span><strong>{candidatures.length}</strong></article>
             <article className={styles.statCard}><span>Offres disponibles</span><strong>{offres.length}</strong></article>
             <article className={styles.statCard}><span>Messages non lus</span><strong>{nonLus}</strong></article>
           </section>
 
+          {/* Grille des panneaux : profil, candidatures, messages récents et dernières offres. */}
           <div className={styles.grid}>
             <section className={styles.panel}>
               <div className={styles.panelHeader}><h2>Mon profil</h2><Link to="/profile">Voir le profil</Link></div>
